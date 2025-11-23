@@ -1,0 +1,63 @@
+version: '1.0'
+name: test1
+displayName: update_myblog
+triggers:
+  trigger: auto
+  pr:
+    branches:
+      prefix:
+        - ''
+stages:
+  - name: stage-77fddae2
+    displayName: 构建打包
+    strategy: naturally
+    trigger: auto
+    executor: []
+    steps:
+      - step: build@nodejs
+        name: build_nodejs
+        displayName: vitepress 构建
+        nodeVersion: 23.11.1
+        commands:
+          - '# 设置NPM源，提升安装速度'
+          - npm config set registry https://registry.npmmirror.com
+          - ''
+          - '# 执行编译命令'
+          - 'npm install -g npm@10.9.3 '
+          - npm install && npm run docs:build
+          - ls -a
+          - ''
+          - ''
+        artifacts:
+          - name: BUILD_ARTIFACT
+            path:
+              - /root/workspace/grith/myvitepress/.vitepress/dist
+        caches:
+          - ~/.npm
+          - ~/.yarn
+        notify: []
+        strategy:
+          retry: '0'
+  - name: stage-9d10b0cd
+    displayName: 部署
+    strategy: naturally
+    trigger: auto
+    executor: []
+    steps:
+      - step: deploy@agent
+        name: deploy_agent
+        displayName: 主机部署
+        hostGroupID:
+          ID: update
+          hostID:
+            - 69b6fa0c-98f4-4bd8-9bc7-f5fa4384e71e
+        deployArtifact:
+          - source: build
+            name: dist
+            target: /tmp/tmpdist/
+            dependArtifact: BUILD_ARTIFACT
+        script:
+          - bash /usr/local/mysh/deploy.sh
+        notify: []
+        strategy:
+          retry: '0'
