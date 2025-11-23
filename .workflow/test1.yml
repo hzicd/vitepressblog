@@ -3,6 +3,10 @@ name: test1
 displayName: update_myblog
 triggers:
   trigger: auto
+  push:
+    branches:
+      prefix:
+        - master
   pr:
     branches:
       prefix:
@@ -31,7 +35,7 @@ stages:
         artifacts:
           - name: BUILD_ARTIFACT
             path:
-              - /root/workspace/grith/myvitepress/.vitepress/dist
+              - /root/workspace/grith/vitepressblog/.vitepress/dist
         caches:
           - ~/.npm
           - ~/.yarn
