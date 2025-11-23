@@ -1,13 +1,9 @@
 version: '1.0'
-name: test1
-displayName: update_myblog
+name: updateblog
+displayName: updateblog
 triggers:
   trigger: auto
   push:
-    branches:
-      prefix:
-        - ''
-  pr:
     branches:
       prefix:
         - ''
