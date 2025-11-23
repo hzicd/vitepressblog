@@ -31,7 +31,7 @@ stages:
         artifacts:
           - name: BUILD_ARTIFACT
             path:
-              - /root/workspace/grith/vitrepressblog/.vitepress/dist
+              - /root/workspace/grith/vitepressblog/.vitepress/dist
         caches:
           - ~/.npm
           - ~/.yarn
