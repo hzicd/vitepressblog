@@ -7,3 +7,5 @@ layout: doc
 
 what can i say
 man baout
+man
+man
