@@ -1,6 +1,6 @@
 version: '1.0'
-name: updateblog
-displayName: updateblog
+name: update1
+displayName: update1
 triggers:
   trigger: auto
   push:
