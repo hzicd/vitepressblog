@@ -1,0 +1,31 @@
+version: '1.0'
+name: pipeline-20251124
+displayName: pipeline-20251124
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix:
+        - ''
+variables:
+  global:
+    - API_KEY: ${ALGOLIA_API_KEY}
+    - APPLICATION_ID: ${ALGOLIA_APP_ID}
+stages:
+  - name: test-stage
+    displayName: 测试111
+    strategy: naturally
+    trigger: auto
+    executor: docker
+    steps:
+      - step: execute@docker
+        name: execute_by_docker
+        displayName: 基于镜像的脚本执行
+        certificate: ''
+        image: alpine:latest
+        command:
+          - pwd
+          - ''
+        notify: []
+        strategy:
+          retry: '0'
