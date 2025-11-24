@@ -58,6 +58,10 @@ stages:
             dependArtifact: BUILD_ARTIFACT
         script:
           - bash /usr/local/mysh/deploy.sh
+          - sleep 5
+          - bash /usr/local/mysh/dosearch.sh
+          - ''
+          - ''
         notify: []
         strategy:
           retry: '0'
