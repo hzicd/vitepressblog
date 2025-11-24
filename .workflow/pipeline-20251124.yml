@@ -25,14 +25,6 @@ stages:
         image: ' algolia/docsearch-scraper'
         command:
           - pwd
-          - echo "::set-output name=config::$(cat docsearch.json | jq -r tostring)"
-          - echo '--------------------------'
-          - ''
-          - docker run \
-          - '  APPLICATION_ID=${APPLICATION_ID} \'
-          - '  API_KEY=${API_KEY} \'
-          - '    "CONFIG=${CONFIG}" \'
-          - '  algolia/docsearch-scraper'
           - ''
         notify: []
         strategy:
