@@ -9,20 +9,20 @@ triggers:
         - ''
 variables:
   global:
-    - API_KEY
-    - APPLICATION_ID
+    - API_KEY: ${ALGOLIA_API_KEY}
+    - APPLICATION_ID: ${ALGOLIA_APP_ID}
 stages:
-  - name: stage-b9bb54ba
+  - name: test-stage
     displayName: 测试111
     strategy: naturally
     trigger: auto
-    executor: []
+    executor: docker
     steps:
       - step: execute@docker
         name: execute_by_docker
         displayName: 基于镜像的脚本执行
         certificate: ''
-        image: ' algolia/docsearch-scraper'
+        image: alpine:latest
         command:
           - pwd
           - ''
