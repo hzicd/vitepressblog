@@ -1,0 +1,39 @@
+version: '1.0'
+name: pipeline-20251124
+displayName: pipeline-20251124
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix:
+        - ''
+variables:
+  global:
+    - API_KEY
+    - APPLICATION_ID
+stages:
+  - name: stage-b9bb54ba
+    displayName: 测试111
+    strategy: naturally
+    trigger: auto
+    executor: []
+    steps:
+      - step: execute@docker
+        name: execute_by_docker
+        displayName: 基于镜像的脚本执行
+        certificate: ''
+        image: ' algolia/docsearch-scraper'
+        command:
+          - pwd
+          - echo "::set-output name=config::$(cat docsearch.json | jq -r tostring)"
+          - echo '--------------------------'
+          - ''
+          - docker run \
+          - '  APPLICATION_ID=${APPLICATION_ID} \'
+          - '  API_KEY=${API_KEY} \'
+          - '    "CONFIG=${CONFIG}" \'
+          - '  algolia/docsearch-scraper'
+          - ''
+        notify: []
+        strategy:
+          retry: '0'
