@@ -3,6 +3,10 @@ name: updateblog
 displayName: updateblog
 triggers:
   trigger: auto
+  push:
+    branches:
+      prefix:
+        - ''
 stages:
   - name: stage-77fddae2
     displayName: 构建打包
