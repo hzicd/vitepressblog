@@ -59,6 +59,7 @@ stages:
         script:
           - pwd
           - ls
+          - whoami
           - bash /usr/local/mysh/deploy.sh
           - sleep 5
           - bash /usr/local/mysh/dosearch.sh
