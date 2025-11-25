@@ -2,7 +2,7 @@ version: '1.0'
 name: update1
 displayName: update1
 triggers:
-  trigger: auto
+  trigger: manual
   push:
     branches:
       prefix:
