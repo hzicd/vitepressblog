@@ -11,6 +11,6 @@ export default [
         ]
      },
      {
-         text: 'Gitee' , link:'https://gitee.com/grith/myblog',
+         text: 'Gitee' , link:'https://gitee.com/grith/vitepressblog',
      }
 ];

@@ -23,8 +23,8 @@ export default defineConfig({
     search: {
       provider: 'algolia',
       options: {
-        appId: 'UQVQ75A9B6',
-        apiKey: '00a83810e21f08b549e630c71d9e68f3',
+        appId: 'TBTPSLLLXG',
+        apiKey: '4f5c52cedf4e4aeccbe59ebcdccf8ad7',
         indexName: 'doc',
       },
     },
@@ -48,6 +48,7 @@ export default defineConfig({
     },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/hzicd/vitepress_songg' },
+      { icon: 'gitlab', link: 'https://github.com/hzicd/vitepress_songg' },
       { icon: 'qq', link: 'https://qm.qq.com/cgi-bin/qm/qr?k=ZtqABPum8lwqzUbX-JOwQhMOqowFYYqs' },
 
     ]
