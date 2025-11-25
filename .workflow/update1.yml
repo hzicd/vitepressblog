@@ -58,8 +58,7 @@ stages:
             dependArtifact: BUILD_ARTIFACT
         script:
           - pwd
-          - ll
-          - ''
+          - ls
           - bash /usr/local/mysh/deploy.sh
           - sleep 5
           - bash /usr/local/mysh/dosearch.sh
