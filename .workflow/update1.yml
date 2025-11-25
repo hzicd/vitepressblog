@@ -2,7 +2,7 @@ version: '1.0'
 name: update1
 displayName: update1
 triggers:
-  trigger: auto
+  trigger: manual
   push:
     branches:
       prefix:
@@ -57,6 +57,9 @@ stages:
             target: /tmp/tmpdist/
             dependArtifact: BUILD_ARTIFACT
         script:
+          - pwd
+          - ls
+          - whoami
           - bash /usr/local/mysh/deploy.sh
           - sleep 5
           - bash /usr/local/mysh/dosearch.sh
