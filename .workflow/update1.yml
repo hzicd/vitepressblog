@@ -57,6 +57,9 @@ stages:
             target: /tmp/tmpdist/
             dependArtifact: BUILD_ARTIFACT
         script:
+          - pwd
+          - ll
+          - ''
           - bash /usr/local/mysh/deploy.sh
           - sleep 5
           - bash /usr/local/mysh/dosearch.sh
