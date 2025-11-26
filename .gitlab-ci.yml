@@ -1,0 +1,35 @@
+# 定义流水线的阶段
+stages:
+  - build-docs
+  - deploy-docs
+
+# 定义构建文档的作业
+build-docs-job:
+  stage: build-docs
+  image: node:23.11.1
+  script:
+    - npm install -g npm@10.9.3
+    - npm install
+    - npm run docs:build
+    - ls -a
+    - pwd
+  artifacts:
+    paths:
+      - ./.vitepress/dist
+    expire_in: 7 days
+
+# 定义部署文档的作业（修改后：纯产物部署，不克隆代码）
+deploy-docs-job:
+  stage: deploy-docs
+  tags:
+    - ssh  # 匹配你的SSH Runner标签
+  dependencies:
+    - build-docs-job  # 获取构建产物
+    
+  variables:
+    GIT_STRATEGY: none  # 关键：禁用自动克隆代码库
+  script:
+    - sudo bash /usr/local/mysh/gitlab_deploy.sh
+    - sleep 5
+    - sudo bash /usr/local/mysh/doserch.sh
+    - echo '更新成功'
