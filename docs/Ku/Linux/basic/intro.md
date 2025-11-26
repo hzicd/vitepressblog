@@ -2,4 +2,4 @@
 layout: doc
 ---
 # hello linux
-test
+cicd测试test——gitlab
