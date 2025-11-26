@@ -31,5 +31,5 @@ deploy-docs-job:
   script:
     - sudo bash /usr/local/mysh/gitlab_deploy.sh
     - sleep 5
-    - sudo bash /usr/local/mysh/doserch.sh
+    - sudo bash /usr/local/mysh/dosearch.sh
     - echo '更新成功'
