@@ -9,8 +9,8 @@ hero:
     alt: logo
   actions:
     - theme: brand
-      text: Life log
-      link: /Life_log/life_log.md
+      text: Tech log
+      link: /Tech_log/tech_log.md
     - theme: alt
       text: About me
       link: /Life_log/About_me.md

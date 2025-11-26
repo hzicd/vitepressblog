@@ -47,7 +47,7 @@ export default defineConfig({
       copyright: 'Copyright ©2025 备案号：<a href="https://beian.miit.gov.cn/" target="_blank">豫ICP备2025131207号</a>',
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/hzicd/vitepress_songg' },
+      { icon: 'github', link: 'https://github.com/hzicd' },
       { icon: 'gitlab', link: 'https://github.com/hzicd/vitepress_songg' },
       { icon: 'qq', link: 'https://qm.qq.com/cgi-bin/qm/qr?k=ZtqABPum8lwqzUbX-JOwQhMOqowFYYqs' },
 
