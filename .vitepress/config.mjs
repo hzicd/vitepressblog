@@ -48,7 +48,7 @@ export default defineConfig({
     },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/hzicd' },
-      { icon: 'gitlab', link: 'https://github.com/hzicd/vitepress_songg' },
+      { icon: 'gitlab', link: 'https://jihulab.com/SongG/myblog' },
       { icon: 'qq', link: 'https://qm.qq.com/cgi-bin/qm/qr?k=ZtqABPum8lwqzUbX-JOwQhMOqowFYYqs' },
 
     ]

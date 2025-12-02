@@ -13,6 +13,7 @@ title: 奇闻异事
 
 
 
-# 文案  
+# 一些乱七八糟
 
-- [一些乱七八糟](./zatan-list/wenan.md)
+- [文案](./zatan-list/wenan.md)
+
