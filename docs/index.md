@@ -13,7 +13,7 @@ hero:
       link: /Tech_log/tech_log.md
     - theme: alt
       text: About me
-      link: /Life_log/About_me.md
+      link: /Other/About_me.md
     - theme: alt
       text: Development log
       link: /Development_log/development_log.md

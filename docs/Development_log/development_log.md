@@ -38,7 +38,6 @@ title: 开发日志归档
 
 - [首页和一些组件的美化](/Development_log/log/2025-6-9.md)&nbsp;&nbsp;[2025-6-9](/Development_log/log/2025-6-9.md)
 
-- [Markdown的基本语法学习](/Other/markdown/basic/syntax.md)&nbsp;&nbsp;[2025-6-8](/Other/markdown/basic/syntax.md)
 
 - [前端主页界面框架基本完成](/Development_log/log/2025-6-7.md)&nbsp;&nbsp;
 [2025-6-7](/Development_log/log/2025-6-7.md)
