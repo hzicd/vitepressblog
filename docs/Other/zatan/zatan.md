@@ -14,6 +14,7 @@ title: 奇闻异事
 
 
 # 一些乱七八糟
+- [论国男国女](./zatan-list/lgngn.md)
 
 - [文案](./zatan-list/wenan.md)
 

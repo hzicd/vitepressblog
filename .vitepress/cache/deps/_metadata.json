@@ -1,43 +1,58 @@
 {
-  "hash": "6659d4e0",
+  "hash": "26299fa6",
   "configHash": "f309845e",
-  "lockfileHash": "8b54a649",
-  "browserHash": "52a20602",
+  "lockfileHash": "fda2d723",
+  "browserHash": "7631f5ef",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "f2f81bbe",
+      "fileHash": "c26e58ca",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "b7a0b7ea",
+      "fileHash": "9a011d2a",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "b5bf0506",
+      "fileHash": "12a08298",
       "needsInterop": false
     },
     "medium-zoom": {
       "src": "../../../node_modules/medium-zoom/dist/medium-zoom.esm.js",
       "file": "medium-zoom.js",
-      "fileHash": "a8d62ba2",
+      "fileHash": "5754520f",
       "needsInterop": false
+    },
+    "nprogress-v2/dist/index.js": {
+      "src": "../../../node_modules/nprogress-v2/dist/index.js",
+      "file": "nprogress-v2_dist_index__js.js",
+      "fileHash": "6af4a765",
+      "needsInterop": true
     },
     "canvas-confetti": {
       "src": "../../../node_modules/canvas-confetti/dist/confetti.module.mjs",
       "file": "canvas-confetti.js",
-      "fileHash": "078f458b",
+      "fileHash": "01b33fa7",
+      "needsInterop": false
+    },
+    "nprogress-v2": {
+      "src": "../../../node_modules/nprogress-v2/dist/index.mjs",
+      "file": "nprogress-v2.js",
+      "fileHash": "b8513956",
       "needsInterop": false
     }
   },
   "chunks": {
     "chunk-XJPKZAQV": {
       "file": "chunk-XJPKZAQV.js"
+    },
+    "chunk-JVWSFFO4": {
+      "file": "chunk-JVWSFFO4.js"
     }
   }
 }

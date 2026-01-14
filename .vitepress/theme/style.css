@@ -25,6 +25,8 @@
   --vp-c-danger-soft: var(--vp-c-red-soft);
 }
 
+
+
 /**
  * Component: Button
  * -------------------------------------------------------------------------- */
@@ -161,4 +163,76 @@
 .medium-zoom-image {
   z-index: 9999 !important;
   /* 给的值是21，但是实测盖不住，直接999 */
+}
+
+/* 侧边栏动画效果增强 */
+
+/* 移动端侧边栏动画增强 - 只修改过渡效果，不改变默认隐藏行为 */
+.VPSidebar {
+  /* 保持默认的过渡效果，但调整时间使其更流畅 */
+  transition: opacity 0.3s ease, transform 0.3s ease-out !important;
+}
+
+.VPSidebar.open {
+  /* 增强打开动画效果 */
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 桌面端侧边栏滑入动画 - 只应用于桌面端 */
+@media (min-width: 960px) {
+  /* 为桌面端侧边栏添加进入动画 */
+  .VPSidebar {
+    animation: desktopSlideInLeft 0.5s ease-out forwards;
+  }
+  
+  /* 桌面端侧边栏动画关键帧 */
+  @keyframes desktopSlideInLeft {
+    from {
+      transform: translateX(-20%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  /* 主内容区同步动画 */
+  .VPContent {
+    animation: desktopContentSlideIn 0.5s ease-out forwards;
+  }
+  
+  @keyframes desktopContentSlideIn {
+    from {
+      transform: translateX(-20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  /* 桌面端侧边栏导航项悬停动画 */
+  .VPSidebarItem {
+    transition: all 0.2s ease;
+  }
+  
+  .VPSidebarItem:hover {
+    transform: translateX(4px);
+  }
+  
+  /* 桌面端侧边栏分组展开/折叠动画 */
+  .VPSidebarGroup .items {
+    transition: all 0.3s ease;
+  }
+}
+
+/* 移动端菜单按钮动画 */
+.VPNavBarMenuButton {
+  transition: transform 0.3s ease;
+}
+
+.VPNavBarMenuButton:active {
+  transform: scale(0.95);
 }

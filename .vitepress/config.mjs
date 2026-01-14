@@ -18,6 +18,12 @@ export default defineConfig({
   },
 
   srcDir: "docs",
+  // favicon图标
+  head: [
+    ['link', { rel: 'icon', href: '/img/favicon.ico' }],
+    ['link', { rel: 'apple-touch-icon', href: '/img/favicon.ico' }],
+    ['meta', { name: 'theme-color', content: '#ffffff' }]
+  ],
   themeConfig: {
      //Algolia搜索
     search: {
