@@ -8,7 +8,8 @@ export const protectedPages = {
     password: '123456',
     expire: 24 * 60 * 60 * 1000
     },
-  '/Life_log/life_list/2025-7-15': {password: 'meng666.'}
+  '/Life_log/life_list/2025-7-15': {password: 'meng666.'},
+  '/Life_log/life_list/2025-10-12': {password: 'pdl666.'}
 
 }
 
@@ -16,6 +17,7 @@ export const protectedPages = {
 export const createPasswordGate = (targetPath, pageConfig) => {
   // 创建覆盖层，彩色渐变背景
   const overlay = document.createElement('div')
+  overlay.id = 'passwordOverlay'
   overlay.style.cssText = `
     position: fixed;
     top: 0;
@@ -310,17 +312,17 @@ export const createPasswordGate = (targetPath, pageConfig) => {
       }
     </style>
     <div class="password-container">
-      <h2><span class="site-icon"><img src='/img/favicon.ico'></span> 安全验证</h2>
-      <p class="desc">此文章受密码保护，请输入密码访问</p>
-      <div class="input-wrapper">
-        <input type="password" placeholder="请输入密码" id="passwordInput" autocomplete="off" />
+        <h2><span class="site-icon"><img src='/img/favicon.ico'></span> 安全验证</h2>
+        <p class="desc">此文章受密码保护，请输入密码访问</p>
+        <div class="input-wrapper">
+          <input type="password" placeholder="请输入密码" id="passwordInput" autocomplete="off" />
+        </div>
+        <div class="button-container">
+          <button id="verifyBtn">立即验证</button>
+          <button id="backBtn">返回首页</button>
+        </div>
+        <p id="errorMessage" class="error-message" style="display: none;"></p>
       </div>
-      <div class="button-container">
-        <button id="verifyBtn">立即验证</button>
-        <button id="backBtn">返回首页</button>
-      </div>
-      <p id="errorMessage" class="error-message" style="display: none;"></p>
-    </div>
   `
   
   overlay.appendChild(container)

@@ -3,6 +3,7 @@
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { nextTick, provide } from 'vue'
+import BackButton from './BackButton.vue'
 
 const { isDark } = useData()
 const route = useRoute()
@@ -48,7 +49,10 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
 
 <template>
   <DefaultTheme.Layout>
-    <!-- 这里是已有的插槽组件 -->
+    <!-- 在搜索框之前添加返回按钮 -->
+    <template #nav-bar-content-before>
+      <BackButton />
+    </template>
   </DefaultTheme.Layout>
 </template>
 
