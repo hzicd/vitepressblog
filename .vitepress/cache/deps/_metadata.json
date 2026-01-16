@@ -1,55 +1,58 @@
 {
-  "hash": "26299fa6",
-  "configHash": "f309845e",
-  "lockfileHash": "fda2d723",
-  "browserHash": "7631f5ef",
+  "hash": "e11bdc50",
+  "configHash": "828c555c",
+  "lockfileHash": "04fce4a4",
+  "browserHash": "2c14ad79",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "c26e58ca",
+      "fileHash": "1c2f6b49",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "9a011d2a",
+      "fileHash": "ac7500c6",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "12a08298",
+      "fileHash": "e7963f1d",
+      "needsInterop": false
+    },
+    "vitepress-plugin-comment-with-giscus": {
+      "src": "../../../node_modules/vitepress-plugin-comment-with-giscus/lib/giscus.js",
+      "file": "vitepress-plugin-comment-with-giscus.js",
+      "fileHash": "7f1534b4",
       "needsInterop": false
     },
     "medium-zoom": {
       "src": "../../../node_modules/medium-zoom/dist/medium-zoom.esm.js",
       "file": "medium-zoom.js",
-      "fileHash": "5754520f",
+      "fileHash": "0a70eed9",
       "needsInterop": false
     },
     "nprogress-v2/dist/index.js": {
       "src": "../../../node_modules/nprogress-v2/dist/index.js",
       "file": "nprogress-v2_dist_index__js.js",
-      "fileHash": "6af4a765",
+      "fileHash": "a6cf8542",
       "needsInterop": true
     },
     "canvas-confetti": {
       "src": "../../../node_modules/canvas-confetti/dist/confetti.module.mjs",
       "file": "canvas-confetti.js",
-      "fileHash": "01b33fa7",
-      "needsInterop": false
-    },
-    "nprogress-v2": {
-      "src": "../../../node_modules/nprogress-v2/dist/index.mjs",
-      "file": "nprogress-v2.js",
-      "fileHash": "b8513956",
+      "fileHash": "28e185cf",
       "needsInterop": false
     }
   },
   "chunks": {
     "chunk-XJPKZAQV": {
       "file": "chunk-XJPKZAQV.js"
+    },
+    "giscus-aTimukGI-L5CJQOZ5": {
+      "file": "giscus-aTimukGI-L5CJQOZ5.js"
     },
     "chunk-JVWSFFO4": {
       "file": "chunk-JVWSFFO4.js"

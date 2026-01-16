@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import nav from './nav.mjs'
 import sidebar from './sidebar.mjs'
-
+import vitepressProtectPlugin from "vitepress-protect-plugin"
 
 
 export default defineConfig({
@@ -58,5 +58,15 @@ export default defineConfig({
       { icon: 'qq', link: 'https://qm.qq.com/cgi-bin/qm/qr?k=ZtqABPum8lwqzUbX-JOwQhMOqowFYYqs' },
 
     ]
+  },
+  vite: {
+    plugins: [
+      vitepressProtectPlugin({
+        disableF12: true, // 禁用F12开发者模式
+        disableCopy: true, // 禁用文本复制
+        disableSelect: false, // 禁用文本选择
+        disableRightClick: false, // 启用右键菜单
+      }),
+    ],
   },
 })

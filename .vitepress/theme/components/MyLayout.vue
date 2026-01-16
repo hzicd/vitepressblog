@@ -1,10 +1,11 @@
 <!-- .vitepress/theme/MyLayout.vue -->
 <script setup>
 import DefaultTheme from 'vitepress/theme'
-import { useData } from 'vitepress'
+import { useData, useRoute } from 'vitepress'
 import { nextTick, provide } from 'vue'
 
 const { isDark } = useData()
+const route = useRoute()
 
 const enableTransitions = () =>
   typeof document !== 'undefined' &&
