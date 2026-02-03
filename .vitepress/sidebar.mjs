@@ -63,15 +63,12 @@ export default {
             collapsed: false,
             items: [
                 { text: 'Linux 简介与发行版', link: '/Ku/Linux/basic/intro.md' },
-                { text: '安装与环境配置', link: '/Ku/Linux/basic/install.md' },
-                { text: '文件与目录结构', link: '/Ku/Linux/basic/filesystem.md' },
+                { text: '安装与SSH配置', link: '/Ku/Linux/basic/install.md' },
+                { text: '文件系统', link: '/Ku/Linux/basic/filesystem.md' },
+                { text: '文件编辑', link: '/Ku/Linux/basic/edit.md' },
                 { text: '常用命令', link: '/Ku/Linux/basic/command.md' },
-                { text: '文件编辑与查看', link: '/Ku/Linux/basic/edit.md' },
-                { text: '权限与用户管理', link: '/Ku/Linux/basic/permission.md' },
-                { text: '软件包管理', link: '/Ku/Linux/basic/package.md' },
-                { text: '进程与系统管理', link: '/Ku/Linux/basic/process.md' },
-                { text: '网络基础命令', link: '/Ku/Linux/basic/network.md' },
-                { text: '系统日志与帮助', link: '/Ku/Linux/basic/log.md' }
+                { text: '软件包管理', link: '/Ku/Linux/basic/package.md' }
+
             ]
         },
         {

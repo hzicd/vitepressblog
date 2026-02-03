@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: "一根烟的Blog"
-  text: "留下只有回忆的灰"
+  text: "各自奔前程的身影"
   tagline: 欲买桂花同载酒，终不似，少年游
   image: 
     src: /img/zytpp.png

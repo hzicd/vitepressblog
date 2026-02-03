@@ -13,7 +13,20 @@ comment: false
         font-weight:500;
    }
     </style>
+# *2026*
+## 1月   
 
+- [备份的重要性](./life_list/2026-2-3.md)&nbsp;&nbsp;[2026-2-3](./life_list/2026-2-3.md)  
+
+
+- [寂思](./life_list/2026-1-31.md)&nbsp;&nbsp;[2026-1-31](./life_list/2026-1-31.md)  
+
+
+- [活着](./life_list/2026-1-29.md)&nbsp;&nbsp;[2026-1-29](./life_list/2026-1-29.md)  
+
+
+
+---
 
 # *2025*
 ## 11月

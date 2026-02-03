@@ -8,8 +8,10 @@ export const protectedPages = {
     password: '123456',
     expire: 24 * 60 * 60 * 1000
     },
-  '/Life_log/life_list/2025-7-15': {password: 'meng666.'},
-  '/Life_log/life_list/2025-10-12': {password: 'pdl666.'}
+  '/Life_log/life_list/2025-7-15': {password: 'm666.'},
+  '/Life_log/life_list/2025-10-12': {password: 'pdl666.'},
+  '/Life_log/life_list/2026-1-29': {password: 'hz666.'},
+  '/Life_log/life_list/2026-1-31': {password: 'sj666.'}
 
 }
 
