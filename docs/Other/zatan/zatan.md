@@ -1,20 +1,24 @@
 ---
-layout: doc
+layout: page
 sidebar: false
-aside: left
-title: 奇闻异事
+aside: false
+title: 一些乱七八糟
 ---
-<style>
-    ul{ 
-        font-size:20px;
-        font-weight:500;
-   }
-    </style>
 
+<script setup>
 
-
-# 一些乱七八糟
-- [论国男国女](./zatan-list/lgngn.md)
-
-- [文案](./zatan-list/wenan.md)
+const posts = [
+{
+  url: "/Other/zatan/zatan-list/lgngn",
+  title: "论国男国女",
+  date: "2026-01-01"
+},
+{
+  url: "/Other/zatan/zatan-list/wenan",
+  title: "文案",
+  date: "2025-01-01"
+}
+];
+</script>
+<ArchivesUI :posts="posts" :title="$frontmatter.title"/>
 

@@ -1,65 +1,103 @@
 ---
-layout: doc
+layout: page
 sidebar: false
 aside: left
 title: 生活日志归档
-comment: false
----  
-
-<style>
-    ul{ 
-        
-        font-size:20px;
-        font-weight:500;
-   }
-    </style>
-# *2026*
-## 1月   
-
-- [备份的重要性](./life_list/2026-2-3.md)&nbsp;&nbsp;[2026-2-3](./life_list/2026-2-3.md)  
-
-
-- [寂思](./life_list/2026-1-31.md)&nbsp;&nbsp;[2026-1-31](./life_list/2026-1-31.md)  
-
-
-- [活着](./life_list/2026-1-29.md)&nbsp;&nbsp;[2026-1-29](./life_list/2026-1-29.md)  
-
-
-
 ---
 
-# *2025*
-## 11月
-- [谈玩腾讯手游](./life_list/2025-12-2.md)&nbsp;&nbsp;[2025-12-2](./life_list/2025-12-2.md)  
+<script setup>
 
-
-- [时间会奖励那些爱记录的人](./life_list/2025-11-14.md)&nbsp;&nbsp;[2025-11-14](./life_list/2025-11-14.md)  
-
----
-## 10月
-- [糟糕的一天](./life_list/2025-10-12.md)&nbsp;&nbsp;[2025-10-12](./life_list/2025-10-12.md)  
----
-## 8月   
-
-- [刷抖音有感人生的不同](./life_list/2025-8-22.md)&nbsp;&nbsp;[2025-8-22](./life_list/2025-8-22.md)  
-
-- [糟糕烦心事](./life_list/2025-8-7.md)&nbsp;&nbsp;[2025-8-7](./life_list/2025-8-7.md)  
-
-- [暑假工离职](./life_list/2025-8-1.md)&nbsp;&nbsp;[2025-8-1](./life_list/2025-8-1.md)  
-
----
-## 7月
-
-- [计划赶不上变化](./life_list/2025-7-20.md)&nbsp;&nbsp;[2025-7-20](./life_list/2025-7-20.md)  
-
-- [初当牛马有感](./life_list/2025-7-19.md)&nbsp;&nbsp;[2025-7-19](./life_list/2025-7-19.md)  
-
-- [梦](./life_list/2025-7-15.md)&nbsp;&nbsp;[2025-7-15](./life_list/2025-7-15.md)  
-
-- [看up主数字游牧人的后感](./life_list/2025-7-13.md)&nbsp;&nbsp;[2025-7-13](./life_list/2025-7-13.md)    
----  
-## 6月  
-
-- [云端代码托管的捣鼓](./life_list/2025-6-15.md)&nbsp;&nbsp;[2025-6-15](./life_list/2025-6-15.md)  
-
-- [心累](./life_list/2025-6-11.md)&nbsp;&nbsp;[2025-6-11](./life_list/2025-6-11.md)
+const posts = [
+{
+  url: "/Life_log/life_list/2026-2-3",
+  title: "备份的重要性",
+  date: "2026-02-03"
+},
+{
+  url: "/Life_log/life_list/2026-1-31",
+  title: "寂思",
+  date: "2026-01-31",
+  frontmatter:{
+    titleTag: "密文"
+  }
+},
+{
+  url: "/Life_log/life_list/2026-1-29",
+  title: "活着",
+  date: "2026-01-29",
+  frontmatter:{
+    titleTag: "密文"
+  }
+},
+{
+  url: "/Life_log/life_list/2025-12-2",
+  title: "谈玩腾讯手游",
+  date: "2025-12-02",
+  frontmatter:{
+    titleTag: "推荐"
+  }
+},
+{
+  url: "/Life_log/life_list/2025-11-14",
+  title: "时间会奖励那些爱记录的人",
+  date: "2025-11-14"
+},
+{
+  url: "/Life_log/life_list/2025-10-12",
+  title: "糟糕的一天",
+  date: "2025-10-12",
+  frontmatter:{
+    titleTag: "密文"
+  }
+},
+{
+  url: "/Life_log/life_list/2025-8-22",
+  title: "刷抖音有感人生的不同",
+  date: "2025-08-22"
+},
+{
+  url: "/Life_log/life_list/2025-8-7",
+  title: "糟糕烦心事",
+  date: "2025-08-07"
+},
+{
+  url: "/Life_log/life_list/2025-8-1",
+  title: "暑假工离职",
+  date: "2025-08-01"
+},
+{
+  url: "/Life_log/life_list/2025-7-20",
+  title: "计划赶不上变化",
+  date: "2025-07-20"
+},
+{
+  url: "/Life_log/life_list/2025-7-19",
+  title: "初当牛马有感",
+  date: "2025-07-19"
+},
+{
+  url: "/Life_log/life_list/2025-7-15",
+  title: "梦",
+  date: "2025-07-15",
+  frontmatter:{
+    titleTag: "密文"
+  }
+},
+{
+  url: "/Life_log/life_list/2025-7-13",
+  title: "看up主数字游牧人的后感",
+  date: "2025-07-13"
+},
+{
+  url: "/Life_log/life_list/2025-6-15",
+  title: "云端代码托管的捣鼓",
+  date: "2025-06-15"
+},
+{
+  url: "/Life_log/life_list/2025-6-11",
+  title: "心累",
+  date: "2025-06-11"
+}
+];
+</script>
+<ArchivesUI :posts="posts" :title="$frontmatter.title"/>

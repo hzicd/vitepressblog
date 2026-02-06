@@ -1,61 +1,67 @@
 {
-  "hash": "e11bdc50",
+  "hash": "63cc2324",
   "configHash": "828c555c",
-  "lockfileHash": "04fce4a4",
-  "browserHash": "2c14ad79",
+  "lockfileHash": "427bc17d",
+  "browserHash": "8b00775b",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "1c2f6b49",
+      "fileHash": "1055fd39",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "ac7500c6",
+      "fileHash": "417c5262",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "e7963f1d",
+      "fileHash": "6a26b76a",
       "needsInterop": false
     },
     "vitepress-plugin-comment-with-giscus": {
       "src": "../../../node_modules/vitepress-plugin-comment-with-giscus/lib/giscus.js",
       "file": "vitepress-plugin-comment-with-giscus.js",
-      "fileHash": "7f1534b4",
+      "fileHash": "fb8e33fe",
       "needsInterop": false
     },
     "medium-zoom": {
       "src": "../../../node_modules/medium-zoom/dist/medium-zoom.esm.js",
       "file": "medium-zoom.js",
-      "fileHash": "0a70eed9",
+      "fileHash": "b6394276",
       "needsInterop": false
     },
     "nprogress-v2/dist/index.js": {
       "src": "../../../node_modules/nprogress-v2/dist/index.js",
       "file": "nprogress-v2_dist_index__js.js",
-      "fileHash": "a6cf8542",
+      "fileHash": "8bd93a99",
       "needsInterop": true
     },
     "canvas-confetti": {
       "src": "../../../node_modules/canvas-confetti/dist/confetti.module.mjs",
       "file": "canvas-confetti.js",
-      "fileHash": "28e185cf",
+      "fileHash": "018bca95",
+      "needsInterop": false
+    },
+    "echarts": {
+      "src": "../../../node_modules/echarts/index.js",
+      "file": "echarts.js",
+      "fileHash": "6c65caf1",
       "needsInterop": false
     }
   },
   "chunks": {
+    "giscus-aTimukGI-VJNXRWII": {
+      "file": "giscus-aTimukGI-VJNXRWII.js"
+    },
     "chunk-XJPKZAQV": {
       "file": "chunk-XJPKZAQV.js"
     },
-    "giscus-aTimukGI-L5CJQOZ5": {
-      "file": "giscus-aTimukGI-L5CJQOZ5.js"
-    },
-    "chunk-JVWSFFO4": {
-      "file": "chunk-JVWSFFO4.js"
+    "chunk-L6OFPWCY": {
+      "file": "chunk-L6OFPWCY.js"
     }
   }
 }

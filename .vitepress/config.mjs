@@ -37,6 +37,7 @@ export default defineConfig({
     appearance: 'light',
     sidebarMenuLabel: '菜单',
     returnToTopLabel: '返回顶部',
+    darkModeSwitchLabel: '明暗切换',
     outline: {
       level: [1,2,3],
       label: '本章目录'
@@ -50,7 +51,7 @@ export default defineConfig({
     },
     footer: {
       message: '到底了~',
-      copyright: 'Copyright ©2025 备案号：<a href="https://beian.miit.gov.cn/" target="_blank">豫ICP备2025131207号</a>',
+      copyright: 'Copyright ©2025 - 2026 备案号：<a href="https://beian.miit.gov.cn/" target="_blank">豫ICP备2025131207号</a>',
     },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/hzicd' },
@@ -62,10 +63,10 @@ export default defineConfig({
   vite: {
     plugins: [
       vitepressProtectPlugin({
-        disableF12: true, // 禁用F12开发者模式
+        disableF12: false, // 禁用F12开发者模式
         disableCopy: false, // 禁用文本复制
         disableSelect: true, // 禁用文本选择
-        disableRightClick: true, // 启用右键菜单
+        disableRightClick: false, // 启用右键菜单
       }),
     ],
   },

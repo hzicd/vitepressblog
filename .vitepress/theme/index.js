@@ -9,7 +9,8 @@ import './vp-code-title.css'
 import confetti from './components/confetti.vue'
 import HomeUnderline from './components/HomeUnderline.vue'
 import MyLayout from './components/MyLayout.vue'
-import BackButton from './components/BackButton.vue'
+import ArchivesUI from './components/ArchivesUI.vue'
+import ContributeChart from './components/ContributeChart.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -25,7 +26,8 @@ export default {
   enhanceApp({ app, router }) {
     app.component('confetti', confetti)  // 欢迎离子组件
     app.component('HomeUnderline', HomeUnderline)
-    app.component('BackButton', BackButton) // 注册返回按钮组件
+    app.component('ArchivesUI', ArchivesUI)
+    app.component('ContributeChart', ContributeChart)
     
     // 添加全局密码保护脚本和NProgress配置
     if (typeof window !== 'undefined') {
@@ -61,12 +63,8 @@ export default {
           }
           
           if (!hasAccess) {
-            // 检查是否已经存在密码验证界面
-            const existingOverlay = document.querySelector('#passwordOverlay')
-            if (!existingOverlay) {
-              // 创建密码验证界面
-              createPasswordGate(currentPath, pageConfig)
-            }
+            // 创建密码验证界面
+            createPasswordGate(currentPath, pageConfig)
           }
         }
       }
@@ -77,44 +75,17 @@ export default {
       // 路由变化时检查密码保护
       router.onAfterRouteChanged = () => {
         NProgress.done() // 停止进度条
-        
-        // 确保页面内容被隐藏，直到密码检查完成
-        const mainContent = document.querySelector('.main')
-        if (mainContent) {
-          mainContent.style.opacity = '0'
-          mainContent.style.pointerEvents = 'none'
-        }
-        
-        // 检查密码保护
-        checkPasswordProtection()
-        
-        // 如果不需要密码保护，显示页面内容
-        let currentPath = window.location.pathname
-        if (currentPath.endsWith('.html')) {
-          currentPath = currentPath.slice(0, -5)
-        }
-        
-        if (!protectedPages[currentPath] || localStorage.getItem(`protected_${currentPath.replace(/\//g, '_')}`)) {
-          setTimeout(() => {
-            if (mainContent) {
-              mainContent.style.opacity = '1'
-              mainContent.style.pointerEvents = 'auto'
-            }
-          }, 100)
-        }
+        checkPasswordProtection() // 检查密码保护
       }
-      
-      // 监听popstate事件，处理浏览器前进后退
-      window.addEventListener('popstate', checkPasswordProtection)
-      
-      // 监听hashchange事件，处理URL哈希变化
-      window.addEventListener('hashchange', checkPasswordProtection)
     }
   },
   setup() {
     // Get frontmatter and route
     const { frontmatter } = useData();
     const route = useRoute();
+    
+    // Provide frontmatter data to all components
+    provide('frontmatter', frontmatter);
     
     // giscus配置
     giscusTalk({

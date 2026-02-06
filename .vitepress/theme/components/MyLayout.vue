@@ -2,11 +2,30 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
-import { nextTick, provide } from 'vue'
+import { nextTick, provide, ref, onMounted, onUnmounted } from 'vue'
 import BackButton from './BackButton.vue'
 
 const { isDark } = useData()
 const route = useRoute()
+const scrollProgress = ref(0)
+
+const updateScrollProgress = () => {
+  if (typeof window === 'undefined') return
+  
+  const scrollTop = window.scrollY
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
+  const progress = (scrollTop / scrollHeight) * 100
+  scrollProgress.value = Math.min(Math.max(progress, 0), 100)
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', updateScrollProgress)
+  updateScrollProgress()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScrollProgress)
+})
 
 const enableTransitions = () =>
   typeof document !== 'undefined' &&
@@ -48,15 +67,35 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
 </script>
 
 <template>
-  <DefaultTheme.Layout>
-    <!-- 在搜索框之前添加返回按钮 -->
-    <template #nav-bar-content-before>
-      <BackButton />
-    </template>
-  </DefaultTheme.Layout>
+  <div class="layout-container">
+    <!-- 文章阅读进度条 -->
+    <div class="reading-progress" :style="{ width: `${scrollProgress}%` }"></div>
+    <DefaultTheme.Layout>
+      <template #nav-bar-content-before>
+        <BackButton />
+      </template>
+    </DefaultTheme.Layout>
+  </div>
 </template>
 
 <style>
+.layout-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* 文章阅读进度条 */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+  z-index: 99999;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.5);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
