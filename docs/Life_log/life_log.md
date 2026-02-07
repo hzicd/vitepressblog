@@ -18,7 +18,7 @@ const posts = [
   title: "寂思",
   date: "2026-01-31",
   frontmatter:{
-    titleTag: "密文"
+    titleTag: "🔒"
   }
 },
 {
@@ -26,7 +26,7 @@ const posts = [
   title: "活着",
   date: "2026-01-29",
   frontmatter:{
-    titleTag: "密文"
+    titleTag: "🔒"
   }
 },
 {
@@ -47,7 +47,7 @@ const posts = [
   title: "糟糕的一天",
   date: "2025-10-12",
   frontmatter:{
-    titleTag: "密文"
+    titleTag: "🔒"
   }
 },
 {
@@ -80,7 +80,7 @@ const posts = [
   title: "梦",
   date: "2025-07-15",
   frontmatter:{
-    titleTag: "密文"
+    titleTag: "🔒"
   }
 },
 {

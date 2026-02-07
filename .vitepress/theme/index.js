@@ -10,7 +10,10 @@ import confetti from './components/confetti.vue'
 import HomeUnderline from './components/HomeUnderline.vue'
 import MyLayout from './components/MyLayout.vue'
 import ArchivesUI from './components/ArchivesUI.vue'
+import PostCard from './components/PostCard.vue'
 import ContributeChart from './components/ContributeChart.vue'
+import TagCard from './components/TagCard.vue'
+import CalendarCard from './components/CalendarCard.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -28,7 +31,9 @@ export default {
     app.component('HomeUnderline', HomeUnderline)
     app.component('ArchivesUI', ArchivesUI)
     app.component('ContributeChart', ContributeChart)
-    
+    app.component('PostCard', PostCard)
+    app.component('TagCard', TagCard)
+    app.component('CalendarCard', CalendarCard)
     // 添加全局密码保护脚本和NProgress配置
     if (typeof window !== 'undefined') {
       // 配置进度条

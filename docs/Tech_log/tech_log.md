@@ -1,24 +1,153 @@
 ---
-layout: page
+layout: home
 sidebar: false
 aside: false
-title: 技术blog
-
 ---
 
 <script setup>
+import { ref, computed } from 'vue';
 
-const posts = [
-{
-  url: "/Tech_log/log/2026-1-13",
-  title: "国内Docker镜像配置",
-  date: "2026-01-13"
-},
-{
-  url: "/Tech_log/log/2025-11-26",
-  title: "个人对CI/CD的原理理解",
-  date: "2025-11-26"
-}
+const stickyPosts = [
+  {
+    title: '国内Docker镜像配置',
+    url: '/Tech_log/log/2026-1-13',
+    date: '2026-01-13',
+    author: 'SongG',
+    description: '介绍国内可用的Docker镜像源配置方法，创建个人镜像仓库解决Docker Hub拉取和推送镜像问题',
+    coverImg: '/img/img_docker/dt2.png',
+    tags: ['Docker', '镜像配置'],
+    sticky: 1,
+    titleTag: '推荐',
+  },
+  {
+    title: '个人对CI/CD的原理理解',
+    url: '/Tech_log/log/2025-11-26',
+    date: '2025-11-26',
+    author: 'SongG',
+    description: '分享个人对持续集成和持续部署(CI/CD)原理的理解和实践经验',
+    coverImg: '/img/cicd3.png',
+    tags: ['CI/CD', 'DevOps'],
+    sticky: 2,
+  }
 ];
+
+const selectedTag = ref(null);
+
+const filteredPosts = computed(() => {
+  if (!selectedTag.value) {
+    return stickyPosts;
+  }
+  return stickyPosts.filter(post => 
+    post.tags && post.tags.includes(selectedTag.value)
+  );
+});
+
+const allTags = stickyPosts.flatMap(post => post.tags || []);
+
+const handleTagClick = (tagName) => {
+  selectedTag.value = tagName === selectedTag.value ? null : tagName;
+};
+
+const showAll = () => {
+  selectedTag.value = null;
+};
 </script>
-<ArchivesUI :posts="posts" :title="$frontmatter.title"/>
+
+<div v-if="selectedTag" class="filter-bar">
+  <span class="filter-label">当前筛选：</span>
+  <span class="filter-tag">{{ selectedTag }}</span>
+  <button class="filter-clear" @click="showAll">显示全部</button>
+</div>
+
+<div class="main-layout">
+  <div class="content-left">
+    <TransitionGroup name="post-list">
+      <PostCard v-for="(post, index) in filteredPosts" :key="post.url" :post="post" :is-first="index === 0" />
+    </TransitionGroup>
+  </div>
+  
+  <div class="sidebar-right">
+    <CalendarCard />
+    <TagCard :tags="allTags" title="🏷️ 标签" :selected-tag="selectedTag" @tag-click="handleTagClick" />
+  </div>
+</div>
+
+<style scoped>
+.main-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.content-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-right {
+  flex-shrink: 0;
+  width: 350px;
+  position: sticky;
+  top: 94px;
+}
+
+.sidebar-right :deep(.calendar-card) {
+  margin-bottom: 20px;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background-color: var(--vp-c-bg-soft);
+  border-radius: 8px;
+  border-left: 4px solid var(--vp-c-brand-1);
+}
+
+.filter-label {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  margin-right: 8px;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background-color: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-right: 12px;
+}
+
+.filter-clear {
+  padding: 6px 16px;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-clear:hover {
+  background-color: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+  border-color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 960px) {
+  .main-layout {
+    flex-direction: column;
+  }
+  
+  .sidebar-right {
+    width: 100%;
+    position: static;
+  }
+}
+</style>

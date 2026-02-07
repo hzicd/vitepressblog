@@ -404,3 +404,40 @@
     transform: translateY(-10px);
   }
 }
+
+/* 标签卡片右侧布局 - 针对包含TagCard的页面 */
+.VPDoc .container:has(.tk-tag-card) > .content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+  align-items: start;
+}
+
+.VPDoc .container:has(.tk-tag-card) > .content > .vp-doc {
+  display: flex;
+  flex-direction: column;
+}
+
+.VPDoc .container:has(.tk-tag-card) > .content > .vp-doc > div {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+  align-items: start;
+}
+
+.VPDoc .container:has(.tk-tag-card) > .content > .vp-doc > div > div:not(:has(.tk-tag-card)) {
+  grid-column: 1;
+}
+
+.VPDoc .container:has(.tk-tag-card) > .content > .vp-doc > div > div:has(.tk-tag-card) {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: calc(var(--vp-nav-height) + 20px);
+  max-height: calc(100vh - var(--vp-nav-height) - 40px);
+  overflow-y: auto;
+}
+
+.VPDoc .container:has(.tk-tag-card) > .content > .vp-doc > div > div:has(.tk-tag-card) > .tk-tag-card {
+  margin-top: 0 !important;
+}

@@ -65,7 +65,7 @@ export default defineConfig({
       vitepressProtectPlugin({
         disableF12: false, // 禁用F12开发者模式
         disableCopy: false, // 禁用文本复制
-        disableSelect: true, // 禁用文本选择
+        disableSelect: false, // 禁用文本选择
         disableRightClick: false, // 启用右键菜单
       }),
     ],

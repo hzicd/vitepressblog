@@ -27,7 +27,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div id="hero-text">
+  <div id="hero-text" class="fade-in">
     <span style="display: inline-block; position: relative">
       {{ fm.hero.text}}
       <svg style="color: var(--vp-c-brand); position: absolute; z-index: -1; top: 1em; left: 0.2em; width: calc(100% - 0.7em); height: auto;" width="240" height="11" viewBox="0 0 240 11" fill="currentColor" xmlns="http://www.w3.org/2000/svg" >
@@ -37,3 +37,20 @@ onMounted(() => {
     <!-- {{ fm.hero.image?.alt }} -->
   </div>
 </template>
+
+<style scoped>
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
