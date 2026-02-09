@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, onMounted } from "vue";
 
 interface PostData {
   title: string;
@@ -49,6 +49,8 @@ const props = withDefaults(defineProps<Props>(), {
   titleTagPosition: 'right',
 });
 
+const articleWordCount = ref(0);
+
 const formatDate = (date?: string) => {
   if (!date) return '';
   const d = new Date(date);
@@ -60,6 +62,35 @@ const formatDate = (date?: string) => {
 
 const excerpt = computed(() => {
   return props.post.description || props.post.excerpt || '';
+});
+
+const wordCount = computed(() => {
+  return articleWordCount.value;
+});
+
+const fetchArticleContent = async () => {
+  try {
+    let url = props.post.url;
+    if (url.endsWith('/')) {
+      url = url.slice(0, -1);
+    }
+    if (url.endsWith('.html')) {
+      url = url.slice(0, -5);
+    }
+    
+    const markdownUrl = `${url}.md`;
+    const response = await fetch(markdownUrl);
+    if (response.ok) {
+      const content = await response.text();
+      articleWordCount.value = content.length;
+    }
+  } catch (error) {
+    console.error('Failed to fetch article content:', error);
+  }
+};
+
+onMounted(() => {
+  fetchArticleContent();
 });
 
 const coverImgList = computed(() => {
@@ -122,13 +153,9 @@ const isShowInfo = computed(() => {
               <span class="tk-article-info__text">{{ formatDate(post.date) }}</span>
             </span>
 
-            <span v-if="showCategory && post.categories?.length" :class="['tk-article-info__item', { split: splitSeparator }]">
-              <span class="tk-article-info__icon">📁</span>
-              <template v-for="(cat, index) in post.categories" :key="index">
-                <a :href="`/categories?category=${encodeURIComponent(cat)}`" class="tk-article-info__text hover-color">
-                  {{ cat }}
-                </a>
-              </template>
+            <span v-if="showCategory && wordCount" :class="['tk-article-info__item', { split: splitSeparator }]">
+              <span class="tk-article-info__icon">📝</span>
+              <span class="tk-article-info__text">约{{ wordCount }} 字</span>
             </span>
 
             <span v-if="showTag && post.tags?.length" :class="['tk-article-info__item', { split: splitSeparator }]">

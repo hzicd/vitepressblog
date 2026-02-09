@@ -1,8 +1,14 @@
 ---
-layout: doc
-aside: false
+layout: home
 title: 文案
+
 ---
+
+
+
+
+
+
 
 - 红尘万丈任蹉跎，寥落繁华不由己。 
 

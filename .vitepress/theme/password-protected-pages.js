@@ -166,6 +166,36 @@ export const createPasswordGate = (targetPath, pageConfig) => {
       /* 网站图标 */
       .site-icon {
         font-size: 1.5rem;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      
+      .site-icon:hover {
+        transform: scale(1.1);
+      }
+      
+      .site-icon:active {
+        transform: scale(0.95);
+      }
+      
+      /* 图标切换动画 */
+      @keyframes iconSwitch {
+        0% {
+          transform: rotate(0deg) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: rotate(180deg) scale(0.5);
+          opacity: 0;
+        }
+        100% {
+          transform: rotate(360deg) scale(1);
+          opacity: 1;
+        }
+      }
+      
+      .site-icon.switching {
+        animation: iconSwitch 0.5s ease-in-out;
       }
       
       /* 描述文字 */
@@ -314,7 +344,7 @@ export const createPasswordGate = (targetPath, pageConfig) => {
       }
     </style>
     <div class="password-container">
-        <h2><span class="site-icon"><img src='/img/favicon.ico'></span> 安全验证</h2>
+        <h2><span class="site-icon" id="siteIcon"><img src='/img/favicon.ico'></span> 安全验证</h2>
         <p class="desc">此文章受密码保护，请输入密码访问</p>
         <div class="input-wrapper">
           <input type="password" placeholder="请输入密码" id="passwordInput" autocomplete="off" />
@@ -335,6 +365,28 @@ export const createPasswordGate = (targetPath, pageConfig) => {
   const verifyBtn = container.querySelector('#verifyBtn')
   const backBtn = container.querySelector('#backBtn')
   const errorMessage = container.querySelector('#errorMessage')
+  const siteIcon = container.querySelector('#siteIcon')
+  
+  // 图标列表
+  const iconImages = [
+    '/img/favicon.ico',
+    '/img/favicon2.ico',
+    '/img/favicon1.ico'
+  ]
+  let currentIconIndex = 0
+  
+  // 图标点击切换功能
+  siteIcon.addEventListener('click', () => {
+    siteIcon.classList.add('switching')
+    
+    currentIconIndex = (currentIconIndex + 1) % iconImages.length
+    const img = siteIcon.querySelector('img')
+    img.src = iconImages[currentIconIndex]
+    
+    setTimeout(() => {
+      siteIcon.classList.remove('switching')
+    }, 500)
+  })
   
   // 聚焦输入框
   passwordInput.focus()

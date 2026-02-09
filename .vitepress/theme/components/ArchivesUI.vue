@@ -265,13 +265,28 @@ watch(currentYear, () => {
 
 <style scoped>
 .tk-archives {
-  margin: 25px auto;
+  margin:  auto;
   width: 100%;
   padding: 30px 40px;
   box-shadow: var(--vp-shadow-3);
   border-radius: 10px;
   background-color: var(--vp-c-bg);
-  border-top: 4px solid #22c55e;
+  position: relative;
+  overflow: hidden;
+}
+
+.tk-archives::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: url('/img/img_bg/amimals_wall.avif');
+  background-size: auto 100%;
+  background-position: center;
+  background-repeat: repeat-x;
+  z-index: 1;
 }
 
 @media (min-width: 1280px) {

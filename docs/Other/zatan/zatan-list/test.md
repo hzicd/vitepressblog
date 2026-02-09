@@ -10,12 +10,36 @@ import { ref, computed } from 'vue';
 const stickyPosts = [
   {
     title: '置顶文章',
-    url: '/posts/2025-frontend-trends',
+    url: './lgngn',
     date: '2025-01-20',
     author: '张三',
     description: '分析 2025 年前端技术的发展趋势，包括 AI 辅助开发、WebAssembly、边缘计算等按时打卡放假啊；是的就发了；手机垃圾；老师都解封了；就进来看加入叫4理解3啦叫2了解啦3几了；可3距离；开3记录叫几节课解决了墙帮我卡机 ',
     coverImg: '/img/cicd1.png',
-    categories: ['前端趋势'],
+
+    tags: ['2025'],
+    sticky: 1,
+    titleTag: '置顶',
+  },
+  {
+    title: '置顶文章',
+    url: './lgngn',
+    date: '2025-01-20',
+    author: '张三',
+    description: '分析 2025 年前端技术的发展趋势，包括 AI 辅助开发、WebAssembly、边缘计算等按时打卡放假啊；是的就发了；手机垃圾；老师都解封了；就进来看加入叫4理解3啦叫2了解啦3几了；可3距离；开3记录叫几节课解决了墙帮我卡机 ',
+    coverImg: '/img/cicd1.png',
+
+    tags: ['2025'],
+    sticky: 1,
+    titleTag: '置顶',
+  },
+  {
+    title: '置顶文章',
+    url: './lgngn',
+    date: '2025-01-20',
+    author: '张三',
+    description: '分析 2025 年前端技术的发展趋势，包括 AI 辅助开发、WebAssembly、边缘计算等按时打卡放假啊；是的就发了；手机垃圾；老师都解封了；就进来看加入叫4理解3啦叫2了解啦3几了；可3距离；开3记录叫几节课解决了墙帮我卡机 ',
+    coverImg: '/img/cicd1.png',
+
     tags: ['2025'],
     sticky: 1,
     titleTag: '置顶',

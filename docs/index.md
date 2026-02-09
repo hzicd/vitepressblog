@@ -1,11 +1,11 @@
 ---
 layout: home
 hero:
-  name: "一根烟的Blog"
+  name: "一根烟のBlog"
   text: "各自奔前程的身影"
   tagline: 欲买桂花同载酒，终不似，少年游
   image: 
-    src: /img/zytpp.png
+    src: /img/xxg3.png
     alt: logo
   actions:
     - theme: brand

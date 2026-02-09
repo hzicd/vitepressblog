@@ -5,6 +5,7 @@ export default [
      
     { text: '📌 其他', 
         items:[
+            {text: '🖋️ 文案', link: '/Other/wenan.md'},
             {text: '💬 杂谈', link: '/Other/zatan/zatan.md'},
             {text: '✍️ Markdown', link: '/Other/markdown/basic/intro.md'},
             {text:'💻 计算机基础', link: '/Other/computer-basics/computer_basics.md'},

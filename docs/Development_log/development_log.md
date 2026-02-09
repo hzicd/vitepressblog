@@ -8,6 +8,11 @@ title: 开发日志归档
 <script setup>
 
 const posts = [
+  {
+  url: "/Development_log/log/2026-29",
+  title: "超级美化",
+  date: "2026-02-9"
+},
 {
   url: "/Development_log/log/2026-1-16",
   title: "增加返回按钮和修复文章锁bug",
@@ -75,4 +80,123 @@ const posts = [
 }
 ];
 </script>
-<ArchivesUI :posts="posts" :title="$frontmatter.title"/>
+
+<style>
+.archives-container {
+  position: relative;
+  padding-top: 40px;
+}
+
+/* 使用全局样式覆盖 */
+.archives-container--custom-margin > div[class*="tk-archives"] {
+  margin: 25px auto !important;
+}
+
+.archives-decoration {
+  position: absolute;
+  top: 1.4%;
+  left: 9%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 99;
+}
+
+.archives-decoration-center {
+  position: absolute;
+  top: 0.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 99;
+}
+
+.archives-decoration-right {
+  position: absolute;
+  top: 1.1%;
+  right: 9%;
+  transform: translateX(50%);
+  display: flex;
+  gap: 20px;
+  z-index: 99;
+}
+
+.archives-decoration img,
+.archives-decoration-center img,
+.archives-decoration-right img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.archives-decoration img:hover,
+.archives-decoration-center img:hover,
+.archives-decoration-right img:hover {
+  transform: scale(1.1) translateY(-5px);
+}
+
+.archives-decoration-bottom {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.archives-decoration-bottom img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.archives-decoration-bottom img:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+@media (max-width: 768px) {
+  .archives-container {
+    padding-top: 23px;
+  }
+
+  .archives-decoration,
+  .archives-decoration-center,
+  .archives-decoration-right {
+    gap: 10px;
+  }
+
+  .archives-decoration img,
+  .archives-decoration-center img,
+  .archives-decoration-right img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .archives-decoration-bottom {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .archives-decoration-bottom img {
+    width: 60px;
+    height: 60px;
+  }
+}
+</style>
+
+<div class="archives-container archives-container--custom-margin">
+  <div class="archives-decoration">
+    <img src="/img/xxg4.png" alt="decoration" />
+  </div>
+  <div class="archives-decoration-center">
+    <img src="/img/xxg2.png" alt="decoration center" />
+  </div>
+  <div class="archives-decoration-right">
+    <img src="/img/xxg5.png" alt="decoration right" />
+  </div>
+  <div class="archives-decoration-bottom">
+    <img src="/img/xxg1.png" alt="decoration bottom" />
+  </div>
+  <ArchivesUI :posts="posts" :title="$frontmatter.title"/>
+</div>

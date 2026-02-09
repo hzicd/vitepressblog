@@ -290,7 +290,7 @@
     margin-right: 4px;
 }
 
-/* 文章页面淡入动画 */
+/* 全局页面淡入动画 */
 .VPContent {
   animation: fadeIn 0.6s ease-out forwards;
 }
@@ -336,14 +336,21 @@
   }
 }
 
-/* 文章段落淡入动画 - 带延迟效果 */
+/* 文章元素淡入动画 - 带延迟效果 */
 .vp-doc p,
 .vp-doc h2,
 .vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6,
 .vp-doc ul,
 .vp-doc ol,
 .vp-doc pre,
-.vp-doc blockquote {
+.vp-doc blockquote,
+.vp-doc table,
+.vp-doc img,
+.vp-doc hr,
+.vp-doc details {
   animation: elementFadeIn 0.5s ease-out forwards;
   opacity: 0;
 }
@@ -360,6 +367,18 @@
   animation-delay: 0.2s;
 }
 
+.vp-doc h4 {
+  animation-delay: 0.22s;
+}
+
+.vp-doc h5 {
+  animation-delay: 0.24s;
+}
+
+.vp-doc h6 {
+  animation-delay: 0.26s;
+}
+
 .vp-doc ul,
 .vp-doc ol {
   animation-delay: 0.25s;
@@ -373,7 +392,348 @@
   animation-delay: 0.35s;
 }
 
+.vp-doc table {
+  animation-delay: 0.4s;
+}
+
+.vp-doc img {
+  animation-delay: 0.45s;
+}
+
+.vp-doc hr {
+  animation-delay: 0.5s;
+}
+
+.vp-doc details {
+  animation-delay: 0.55s;
+}
+
 @keyframes elementFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 首页元素淡入动画 */
+.VPHome {
+  animation: homeFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes homeFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.VPHomeHero {
+  animation: heroFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.VPHome .VPFeatures {
+  animation: featuresFadeIn 1s ease-out forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+@keyframes featuresFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.VPFeature:nth-child(1) {
+  animation-delay: 0.4s;
+}
+
+.VPFeature:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.VPFeature:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.VPFeature:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+@keyframes featureItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 侧边栏元素淡入动画 - 仅在桌面端生效 */
+@media (min-width: 960px) {
+  .VPSidebar {
+    animation: sidebarFadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes sidebarFadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .VPSidebarGroup {
+    animation: sidebarGroupFadeIn 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .VPSidebarGroup:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .VPSidebarGroup:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .VPSidebarGroup:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .VPSidebarGroup:nth-child(4) {
+    animation-delay: 0.25s;
+  }
+
+  .VPSidebarGroup:nth-child(5) {
+    animation-delay: 0.3s;
+  }
+
+  @keyframes sidebarGroupFadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/* 代码块淡入动画 */
+.vp-doc pre {
+  animation: codeBlockFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes codeBlockFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 列表项淡入动画 */
+.vp-doc li {
+  animation: listItemFadeIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.vp-doc ul li:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.vp-doc ul li:nth-child(2) {
+  animation-delay: 0.32s;
+}
+
+.vp-doc ul li:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+.vp-doc ul li:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.vp-doc ul li:nth-child(5) {
+  animation-delay: 0.38s;
+}
+
+.vp-doc ul li:nth-child(n+6) {
+  animation-delay: 0.4s;
+}
+
+.vp-doc ol li:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.vp-doc ol li:nth-child(2) {
+  animation-delay: 0.32s;
+}
+
+.vp-doc ol li:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+.vp-doc ol li:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.vp-doc ol li:nth-child(5) {
+  animation-delay: 0.38s;
+}
+
+.vp-doc ol li:nth-child(n+6) {
+  animation-delay: 0.4s;
+}
+
+@keyframes listItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 表格淡入动画 */
+.vp-doc table {
+  animation: tableFadeIn 0.6s ease-out forwards;
+}
+
+.vp-doc th,
+.vp-doc td {
+  animation: tableCellFadeIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.vp-doc th:nth-child(1),
+.vp-doc td:nth-child(1) {
+  animation-delay: 0.45s;
+}
+
+.vp-doc th:nth-child(2),
+.vp-doc td:nth-child(2) {
+  animation-delay: 0.47s;
+}
+
+.vp-doc th:nth-child(3),
+.vp-doc td:nth-child(3) {
+  animation-delay: 0.49s;
+}
+
+.vp-doc th:nth-child(n+4),
+.vp-doc td:nth-child(n+4) {
+  animation-delay: 0.51s;
+}
+
+@keyframes tableFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tableCellFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 图片淡入动画 */
+.vp-doc img {
+  animation: imageFadeIn 0.7s ease-out forwards;
+}
+
+@keyframes imageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 引用块淡入动画 */
+.vp-doc blockquote {
+  animation: blockquoteFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes blockquoteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 分隔线淡入动画 */
+.vp-doc hr {
+  animation: hrFadeIn 0.5s ease-out forwards;
+}
+
+@keyframes hrFadeIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* 详情元素淡入动画 */
+.vp-doc details {
+  animation: detailsFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes detailsFadeIn {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -388,12 +748,6 @@
 /* 主页 hero 图片上下浮动动画 */
 .VPHomeHero .image {
   animation: floatAnimation 3s ease-in-out infinite;
-  animation-play-state: paused;
-  transition: none;
-}
-
-.VPHomeHero .image:hover {
-  animation-play-state: running;
 }
 
 @keyframes floatAnimation {

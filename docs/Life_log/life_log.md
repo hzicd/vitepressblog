@@ -4,7 +4,7 @@ sidebar: false
 aside: left
 title: 生活日志归档
 ---
-
+<SimpleBanner />
 <script setup>
 
 const posts = [
