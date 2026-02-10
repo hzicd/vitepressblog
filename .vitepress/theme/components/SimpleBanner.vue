@@ -412,7 +412,7 @@ onMounted(() => {
 
 @media (max-width: 768px) {
   .bottom-image {
-    bottom: -30px;
+    bottom: -32px;
     width: 90%;
     height: 80px;
   }

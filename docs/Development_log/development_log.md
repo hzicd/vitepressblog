@@ -94,7 +94,7 @@ const posts = [
 
 .archives-decoration {
   position: absolute;
-  top: 1.4%;
+  top: 10px;
   left: 9%;
   transform: translateX(-50%);
   display: flex;
@@ -104,7 +104,7 @@ const posts = [
 
 .archives-decoration-center {
   position: absolute;
-  top: 0.8%;
+  top: 6px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -114,7 +114,7 @@ const posts = [
 
 .archives-decoration-right {
   position: absolute;
-  top: 1.1%;
+  top: 8px;
   right: 9%;
   transform: translateX(50%);
   display: flex;
@@ -158,6 +158,18 @@ const posts = [
 @media (max-width: 768px) {
   .archives-container {
     padding-top: 23px;
+  }
+
+  .archives-decoration {
+    top: 6px;
+  }
+
+  .archives-decoration-center {
+    top: 4px;
+  }
+
+  .archives-decoration-right {
+    top: 5.5px;
   }
 
   .archives-decoration,

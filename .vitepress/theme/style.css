@@ -154,6 +154,65 @@
   padding-right: 0 !important;
 }
 
+/* 导航栏从上往下延迟进入动画 */
+.VPNavBar {
+  animation: navBarSlideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+@keyframes navBarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 导航栏菜单项延迟进入动画 */
+.VPNavBarMenu .item {
+  opacity: 0;
+  animation: menuItemFadeIn 0.5s ease-out forwards;
+}
+
+.VPNavBarMenu .item:nth-child(1) {
+  animation-delay: 0.6s;
+}
+
+.VPNavBarMenu .item:nth-child(2) {
+  animation-delay: 0.65s;
+}
+
+.VPNavBarMenu .item:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.VPNavBarMenu .item:nth-child(4) {
+  animation-delay: 0.75s;
+}
+
+.VPNavBarMenu .item:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+.VPNavBarMenu .item:nth-child(n+6) {
+  animation-delay: 0.85s;
+}
+
+@keyframes menuItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* 图片放大效果，覆盖顶部导航 */
 
 .medium-zoom-overlay {
