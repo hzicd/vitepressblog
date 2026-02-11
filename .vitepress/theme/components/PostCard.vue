@@ -207,9 +207,7 @@ const isShowInfo = computed(() => {
   background-color: var(--vp-c-bg-elv);
 }
 
-.tk-post-item.first-item {
-  margin-top: 25px;
-}
+
 
 .tk-post-item:hover {
   box-shadow: 0 1px 16px 4px rgba(0, 0, 0, 0.2);
@@ -450,21 +448,29 @@ const isShowInfo = computed(() => {
 
 .post-list-enter-active,
 .post-list-leave-active {
-  transition: all 0.4s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .post-list-enter-from {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(30px);
 }
 
 .post-list-leave-to {
   opacity: 0;
-  transform: translateY(-20px);
+  transform: scale(0.95);
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list-leave-active {
+  position: absolute;
+  width: 100%;
 }
 
 .post-list-move {
-  transition: transform 0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .fade-in {

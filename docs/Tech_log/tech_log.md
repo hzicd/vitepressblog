@@ -4,6 +4,7 @@ sidebar: false
 aside: false
 ---
 
+---
 <script setup>
 import { ref, computed } from 'vue';
 
@@ -53,11 +54,13 @@ const showAll = () => {
 };
 </script>
 
-<div v-if="selectedTag" class="filter-bar">
-  <span class="filter-label">当前筛选：</span>
-  <span class="filter-tag">{{ selectedTag }}</span>
-  <button class="filter-clear" @click="showAll">显示全部</button>
-</div>
+<Transition name="filter-fade">
+  <div v-if="selectedTag" class="filter-bar">
+    <span class="filter-label">当前筛选：</span>
+    <span class="filter-tag">{{ selectedTag }}</span>
+    <button class="filter-clear" @click="showAll">显示全部</button>
+  </div>
+</Transition>
 
 <div class="main-layout">
   <div class="content-left">
@@ -140,14 +143,38 @@ const showAll = () => {
   border-color: var(--vp-c-brand-1);
 }
 
+.filter-fade-enter-active,
+.filter-fade-leave-active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-fade-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.filter-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
 @media (max-width: 960px) {
   .main-layout {
     flex-direction: column;
   }
   
+  .content-left {
+    order: 2;
+  }
+  
   .sidebar-right {
     width: 100%;
     position: static;
+    order: 1;
+  }
+
+  .sidebar-right :deep(.calendar-card) {
+    display: none;
   }
 }
 </style>
