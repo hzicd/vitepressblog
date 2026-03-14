@@ -82,59 +82,67 @@ const posts = [
 </script>
 
 <style>
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 调整归档容器位置 */
 .archives-container {
   position: relative;
-  padding-top: 40px;
+  padding-top: 60px;
+}
+
+.archives-decoration-top {
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 99;
+}
+
+.archives-decoration-top img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.archives-decoration-top img:nth-child(4),
+.archives-decoration-top img:nth-child(5) {
+  animation-delay: 0.1s;
+}
+
+.archives-decoration-top img:nth-child(3),
+.archives-decoration-top img:nth-child(6) {
+  animation-delay: 0.2s;
+}
+
+.archives-decoration-top img:nth-child(2),
+.archives-decoration-top img:nth-child(7) {
+  animation-delay: 0.3s;
+}
+
+.archives-decoration-top img:nth-child(1),
+.archives-decoration-top img:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+.archives-decoration-top img:hover {
+  transform: scale(1.1) translateY(-5px);
 }
 
 /* 使用全局样式覆盖 */
 .archives-container--custom-margin > div[class*="tk-archives"] {
   margin: 25px auto !important;
-}
-
-.archives-decoration {
-  position: absolute;
-  top: 10px;
-  left: 9%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 20px;
-  z-index: 99;
-}
-
-.archives-decoration-center {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 20px;
-  z-index: 99;
-}
-
-.archives-decoration-right {
-  position: absolute;
-  top: 8px;
-  right: 9%;
-  transform: translateX(50%);
-  display: flex;
-  gap: 20px;
-  z-index: 99;
-}
-
-.archives-decoration img,
-.archives-decoration-center img,
-.archives-decoration-right img {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  transition: transform 0.3s ease;
-}
-
-.archives-decoration img:hover,
-.archives-decoration-center img:hover,
-.archives-decoration-right img:hover {
-  transform: scale(1.1) translateY(-5px);
 }
 
 .archives-decoration-bottom {
@@ -155,34 +163,71 @@ const posts = [
   transform: scale(1.1) rotate(5deg);
 }
 
+.archives-decoration-bottom-left {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+.archives-decoration-bottom-left img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.archives-decoration-bottom-left img:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+@media (min-width: 1920px) {
+
+
+  .archives-decoration-top img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .archives-decoration-bottom {
+    bottom: 4px;
+    right: 250px;
+  }
+
+  .archives-decoration-bottom-left {
+    bottom: 4px;
+    left: 250px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1919px) {
+  .archives-decoration-top {
+    top: 0px;
+    left: 47%;
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 768px) {
   .archives-container {
     padding-top: 23px;
   }
 
-  .archives-decoration {
-    top: 6px;
+  .archives-decoration-top {
+    top: -4px;
+    left: 33%;
+    transform: translateX(-50%);
+    gap: 0px;
   }
 
-  .archives-decoration-center {
-    top: 4px;
+  .archives-decoration-top img {
+    width: 60px;
+    height: 60px;
+    margin-right: -7px;
   }
 
-  .archives-decoration-right {
-    top: 5.5px;
-  }
-
-  .archives-decoration,
-  .archives-decoration-center,
-  .archives-decoration-right {
-    gap: 10px;
-  }
-
-  .archives-decoration img,
-  .archives-decoration-center img,
-  .archives-decoration-right img {
-    width: 45px;
-    height: 45px;
+  .archives-decoration-top img:last-child {
+    margin-right: 0;
   }
 
   .archives-decoration-bottom {
@@ -194,21 +239,35 @@ const posts = [
     width: 60px;
     height: 60px;
   }
+
+  .archives-decoration-bottom-left {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .archives-decoration-bottom-left img {
+    width: 60px;
+    height: 60px;
+  }
 }
 </style>
 
 <div class="archives-container archives-container--custom-margin">
-  <div class="archives-decoration">
-    <img src="/img/xxg4.png" alt="decoration" />
+  <div class="archives-decoration-top">
+    <img src="/img/xxgxs.png" alt="cxcr" />
+    <img src="/img/xxcr.png" alt="dadaguai" />
+    <img src="/img/cxcr.png" alt="hxcr" />
+    <img src="/img/kxcr.png" alt="jialuo" />
+    <img src="/img/txcr.png" alt="kxcr" />
+    <img src="/img/jialuo.png" alt="txcr" />
+    <img src="/img/hxcr.png" alt="xxcr" />
+    <img src="/img/dadaguai.png" alt="xxgxs" />
   </div>
-  <div class="archives-decoration-center">
-    <img src="/img/xxg2.png" alt="decoration center" />
-  </div>
-  <div class="archives-decoration-right">
-    <img src="/img/xxg5.png" alt="decoration right" />
+  <div class="archives-decoration-bottom-left">
+    <img src="/img/tzjj.png" alt="decoration bottom left" />
   </div>
   <div class="archives-decoration-bottom">
-    <img src="/img/xxg1.png" alt="decoration bottom" />
+    <img src="/img/zbs.png" alt="decoration bottom" />
   </div>
   <ArchivesUI :posts="posts" :title="$frontmatter.title"/>
 </div>
