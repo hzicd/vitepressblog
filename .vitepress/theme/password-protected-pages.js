@@ -486,41 +486,7 @@ export const createPasswordGate = (targetPath, pageConfig) => {
         box-shadow: 0 6px 20px rgba(39, 255, 100, 0.4);
       }
       
-      /* 按钮容器 */
-      .button-container {
-        display: flex;
-        gap: 1rem;
-        width: 100%;
-        margin-bottom: 1rem;
-      }
-      
-      /* 返回按钮样式 */
-      #backBtn {
-        width: 100%;
-        padding: 1.25rem 2rem;
-        font-size: 1.125rem;
-        font-weight: 700;
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.1);
-        border: 2px solid rgba(255, 255, 255, 0.2);
-        border-radius: 16px;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        text-transform: uppercase;
-        letter-spacing: 0.75px;
-      }
-      
-      /* 返回按钮悬停 */
-      #backBtn:hover {
-        transform: translateY(-3px);
-        background: rgba(255, 255, 255, 0.15);
-        border-color: rgba(255, 255, 255, 0.3);
-      }
-      
-      /* 返回按钮点击 */
-      #backBtn:active {
-        transform: translateY(-1px);
-      }
+
       
       /* 错误消息 */
       #errorMessage {
@@ -573,10 +539,46 @@ export const createPasswordGate = (targetPath, pageConfig) => {
         width: 20px;
         height: 20px;
       }
+
+      /* 右上角首页按钮 */
+      #homeButton {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        color: #a0a0a0;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 10;
+      }
+
+      #homeButton:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #27FF64;
+        color: #27FF64;
+        transform: translateX(3px);
+      }
+
+      #homeButton svg {
+        width: 20px;
+        height: 20px;
+      }
     </style>
-    <button id="backButton" title="返回首页">
+    <button id="backButton" title="返回上一页">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="m15 18-6-6 6-6"/>
+      </svg>
+    </button>
+    <button id="homeButton" title="返回首页">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
       </svg>
     </button>
     <div class="password-container">
@@ -589,10 +591,7 @@ export const createPasswordGate = (targetPath, pageConfig) => {
         <div class="input-wrapper">
           <input type="password" placeholder="请输入密码" id="passwordInput" autocomplete="off" />
         </div>
-        <div class="button-container">
-          <button id="verifyBtn">立即验证</button>
-          <button id="backBtn">返回首页</button>
-        </div>
+        <button id="verifyBtn">立即验证</button>
         <p id="errorMessage" class="error-message" style="display: none;"></p>
       </div>
   `
@@ -607,25 +606,13 @@ export const createPasswordGate = (targetPath, pageConfig) => {
   // 获取元素
   const passwordInput = container.querySelector('#passwordInput')
   const verifyBtn = container.querySelector('#verifyBtn')
-  const backBtn = container.querySelector('#backBtn')
   const backButton = container.querySelector('#backButton')
+  const homeButton = container.querySelector('#homeButton')
   const errorMessage = container.querySelector('#errorMessage')
   
   // 聚焦输入框
   passwordInput.focus()
   
-  // 返回按钮点击事件
-  backBtn.addEventListener('click', () => {
-    // 清理动画和事件监听器
-    if (overlay._cleanup) {
-      overlay._cleanup()
-    }
-    // 移除密码门
-    document.body.removeChild(overlay)
-    // 跳转到首页
-    window.location.href = '/'
-  })
-
   // 左上角返回按钮点击事件
   backButton.addEventListener('click', () => {
     // 清理动画和事件监听器
@@ -636,6 +623,18 @@ export const createPasswordGate = (targetPath, pageConfig) => {
     document.body.removeChild(overlay)
     // 返回上一页
     window.history.back()
+  })
+
+  // 右上角首页按钮点击事件
+  homeButton.addEventListener('click', () => {
+    // 清理动画和事件监听器
+    if (overlay._cleanup) {
+      overlay._cleanup()
+    }
+    // 移除密码门
+    document.body.removeChild(overlay)
+    // 跳转到首页
+    window.location.href = '/'
   })
   
   // 验证密码
