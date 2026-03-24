@@ -1,3 +1,4 @@
+<!-- 标签卡片组件,展示文章标签列表,支持标签点击和数量统计 -->
 <script setup lang="ts">
 import { computed } from "vue";
 

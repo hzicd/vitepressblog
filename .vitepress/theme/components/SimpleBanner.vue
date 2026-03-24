@@ -1,3 +1,4 @@
+<!-- 简易横幅组件,支持多张背景图轮播、波浪动画和滚动提示 -->
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 
@@ -9,6 +10,18 @@ const props = defineProps({
   scrollText: {
     type: String,
     default: '滚动探索'
+  },
+  showScrollIndicator: {
+    type: Boolean,
+    default: true
+  },
+  fontSize: {
+    type: String,
+    default: '14px'
+  },
+  showArrow: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -131,9 +144,9 @@ onMounted(() => {
     <div class="bottom-image"></div>
 
     <!-- 向下滚动提示 -->
-    <div class="scroll-indicator">
-      <div class="scroll-text">{{ scrollText }}</div>
-      <div class="scroll-arrow">
+    <div v-if="showScrollIndicator" class="scroll-indicator">
+      <div class="scroll-text" :style="{ fontSize: props.fontSize }">{{ scrollText }}</div>
+      <div v-if="showArrow" class="scroll-arrow">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14M19 12l-7 7-7-7"/>
         </svg>
@@ -348,7 +361,6 @@ onMounted(() => {
 }
 
 .scroll-text {
-  font-size: 14px;
   color: var(--vp-c-bg, #ffffff);
   font-weight: 500;
   letter-spacing: 1px;
@@ -424,6 +436,10 @@ onMounted(() => {
 
   .scroll-indicator {
     bottom: 80px;
+  }
+
+  .scroll-text {
+    font-size: 20px !important;
   }
 }
 </style>

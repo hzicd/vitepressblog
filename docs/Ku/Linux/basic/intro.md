@@ -6,20 +6,20 @@ title: Linux简介与发行版
 # Linux的诞生
 ## Unix  
 - 1969年，Unix 由 AT&T 贝尔实验室的肯・汤普森（Ken Thompson）和丹尼斯・里奇（Dennis Ritchie）开发，最初是为了在小型机上运行程序。早期 AT&T 对 Unix 采取宽松的授权策略，允许高校和科研机构免费获取源代码用于研究，这让 Unix 迅速成为操作系统教学和研发的标杆。1987年，AT&T 意识到 Unix 的商业价值，开始收紧版权，收取高额授权费，且禁止用户修改和传播源代码。这直接导致高校无法再自由使用 Unix 开展教学和研究。
-<img src="/img/img_linux/unix_fath.png" alt="图片丢失了" width="300px" height="300px">  
+<img src="/img/img_linux/unix_fath.webp" alt="图片丢失了" width="300px" height="300px">  
 ## MINIX
 - 1991年，为解决 Unix 私有化带来的教学困境，荷兰教授**安德鲁・塔能鲍姆**开发了MINIX用来教学。其实说白了，他开发的MINIX就是抄写Unix的源代码改了一个精简版本。
-<img src="/img/img_linux/minix_fath.jpeg" alt="图片丢失了" width="200px" height="300px">  
+<img src="/img/img_linux/minix_fath.webp" alt="图片丢失了" width="200px" height="300px">  
 ## Linux
 芬兰大学生**林纳斯・托瓦兹**，他当时用的是一台 Intel 386 电脑，安装的系统正是教学用的 MINIX。他很喜欢玩一款叫 《Minix 版太空旅行》 的模拟游戏，但这个MINIX操作系统功能太简陋了，对硬件的支持有限，游戏体验并不好。所以他决定自己开发一个操作系统。他在 MINIX 的基础上进行了修改，添加了一些新的功能，最终开发出了Linux。
-<img src="/img/img_linux/linux_fath.png" alt="图片丢失了" width="300px" height="300px">   
+<img src="/img/img_linux/linux_fath.webp" alt="图片丢失了" width="300px" height="300px">   
 
 # Linux的发行版
 ::: tip 提示
 - Linux发行版是基于Linux内核的操作系统，针对不同的应用场景和用户需求，开发了不同的版本，但其内核都是相同的
 :::
 ## Linux发行版和国产信创系统
-<img src="/img/img_linux/linux_faxing.png" alt="图片丢失了" width="800px" height="300px">
+<img src="/img/img_linux/linux_faxing.webp" alt="图片丢失了" width="800px" height="300px">
 
 ::: info 提示
 - 接下来的文档教程我是基于红帽（Red Hat）的，由于都是基于linux内核，不论学习哪一个发行版，大体上都是相似的，无非就是命令上有些差异。

@@ -24,7 +24,7 @@ const posts = [
 {
   url: "/Other/zatan/zatan-list/test",
   title: "测试",
-  date: "2026-01-01"
+  date: "2026-01-02"
 }
 ];
 </script>

@@ -2,7 +2,17 @@
 layout: home
 sidebar: false
 aside: false
+transparentNav: false
 ---
+
+<FireworksBackground 
+  :population="2"
+  :fireworkSpeed="{ min: 4, max: 8 }"
+  :particleSpeed="{ min: 2, max: 7 }"
+/>
+
+
+
 
 ---
 <script setup>
@@ -156,6 +166,23 @@ const showAll = () => {
 .filter-fade-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+.post-list-move,
+.post-list-enter-active,
+.post-list-leave-active {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.post-list-enter-from,
+.post-list-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.post-list-leave-active {
+  position: absolute;
+  width: 100%;
 }
 
 @media (max-width: 960px) {

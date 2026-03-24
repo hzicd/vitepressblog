@@ -1,3 +1,4 @@
+<!-- 日历卡片组件,显示当前日期、星期、农历和月历信息 -->
 <template>
   <div class="calendar-card">
     <div class="card-widget" id="card-widget-calendar">
@@ -6,7 +7,8 @@
       </div>
       <div class="item-content">
         <div id="calendar-area-left">
-          <div id="calendar-week">第{{ weekNumber }}周&nbsp;{{ weekDays[today.getDay()] }}</div>
+          <div id="calendar-weekday">{{ weekDays[today.getDay()] }}</div>
+          <div id="calendar-week">第{{ weekNumber }}周</div>
           <div id="calendar-solar">{{ today.getFullYear() }}年{{ today.getMonth() + 1 }}月第{{ dayOfYear }}天</div>
           <div id="calendar-lunar">{{ lunarYear }}&nbsp;{{ lunarMonth }}&nbsp;{{ lunarDay }}</div>
         </div>
@@ -282,6 +284,17 @@ onMounted(() => {
   width: 45%;
 }
 
+#calendar-weekday {
+  height: 1.2rem;
+  font-size: 18px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  align-items: center;
+  display: flex;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
 #calendar-week {
   height: 1.2rem;
   font-size: 16px;
@@ -289,7 +302,7 @@ onMounted(() => {
   font-weight: 700;
   align-items: center;
   display: flex;
-  margin-top: 10px;
+  margin-bottom: 5px;
 }
 
 #calendar-date {

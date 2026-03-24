@@ -1,3 +1,4 @@
+<!-- 首页文字下划线装饰组件,为首页标题文字添加动态下划线效果 -->
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useData } from 'vitepress'

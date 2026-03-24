@@ -1,3 +1,4 @@
+<!-- 贡献图表组件,使用ECharts展示文章发布热力图 -->
 <script setup lang="ts">
 import * as echarts from "echarts";
 import { ref, watch, nextTick, computed, onMounted } from "vue";

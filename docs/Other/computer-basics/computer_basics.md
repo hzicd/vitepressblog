@@ -2,19 +2,20 @@
 layout: doc
 aside: left
 title: 计算机基础
+outline: h1
 ---
 # 前言
 - 这里我就是简单讲解一下，计算机的基础，内容没有像网上那样复杂详细，主要目的是快速上手。
 - 如果你将来要从事计算机行业，还是最好买本书或者系统课程，详细过一遍计算机从硬软件的基础。
 ---
 # 计算机组成
-<img src="/img/img_lqbz/jsjzc.png" alt="图片丢失了" width="800px" height="600px">
+<img src="/img/img_lqbz/jsjzc.webp" alt="图片丢失了" width="800px" height="600px">
   
 # 程序运行图
 
-<img src="/img/img_lqbz/renkong.png" alt="图片丢失了" width="800px" height="600px">
-<img src="/img/img_lqbz/jsjlct.png" alt="图片丢失了" width="800px" height="600px">
-<img src="/img/img_lqbz/jsjjg.png" alt="图片丢失了" width="800px" height="600px">  
+<img src="/img/img_lqbz/renkong.webp" alt="图片丢失了" width="800px" height="600px">
+<img src="/img/img_lqbz/jsjlct.webp" alt="图片丢失了" width="800px" height="600px">
+<img src="/img/img_lqbz/jsjjg.webp" alt="图片丢失了" width="800px" height="600px">  
 
 :::tip 提示
 程序的运行，最底层是电压的变化
@@ -34,12 +35,12 @@ title: 计算机基础
 优点：易开发，可以在不同操作系统运行，语法简明，易掌握。   
 缺点：每次运行时都需要逐行或逐块翻译源代码，运行效率慢。
 :::
-<img src="/img/img_lqbz/yyqb.png" alt="图片丢失了" width="800px" height="600px">   
+<img src="/img/img_lqbz/yyqb.webp" alt="图片丢失了" width="800px" height="600px">   
 
 # 认识键盘  
 ---
 
-<img src="/img/img_lqbz/jianpantu.png" alt="图片丢失了" width="800px" height="600px">  
+<img src="/img/img_lqbz/jianpantu.webp" alt="图片丢失了" width="800px" height="600px">  
 
 - 这里简单说明一下控制键区域  
 
@@ -59,15 +60,15 @@ title: 计算机基础
 :::
   
 ##  如何打字
-<img src="/img/img_lqbz/jianpan1.png" alt="图片丢失了" width="800px" height="600px">  
+<img src="/img/img_lqbz/jianpan1.webp" alt="图片丢失了" width="800px" height="600px">  
 
 ---
 
-<img src="/img/img_lqbz/jianpan2.png" alt="图片丢失了" width="800px" height="600px">  
+<img src="/img/img_lqbz/jianpan2.webp" alt="图片丢失了" width="800px" height="600px">  
 
 ---  
 
-<img src="/img/img_lqbz/jianpan3.png" alt="图片丢失了" width="800px" height="600px">   
+<img src="/img/img_lqbz/jianpan3.webp" alt="图片丢失了" width="800px" height="600px">   
 
 ::: details 推荐打字软件
 - 金山打字通：https://www.51dzt.com/
@@ -144,7 +145,7 @@ title: 计算机基础
 
 :::  
 
-<img src="/img/img_lqbz/cmd1.png" alt="图片丢失了" width="800px" height="600px">    
+<img src="/img/img_lqbz/cmd1.webp" alt="图片丢失了" width="800px" height="600px">    
 
 
 ---

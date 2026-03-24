@@ -1,3 +1,4 @@
+<!-- 返回按钮组件,在非首页时显示,支持返回上一页或首页 -->
 <script setup>
 import { ref, onMounted, watch, computed } from 'vue'
 import { useRoute } from 'vitepress'

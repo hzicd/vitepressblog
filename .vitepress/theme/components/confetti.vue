@@ -1,3 +1,4 @@
+<!-- 彩纸特效组件,在页面加载时触发彩纸和星星的庆祝动画 -->
 <template>
   <div aria-hidden="true" class="vp-confetti"></div>
 </template>

@@ -1,3 +1,5 @@
+
+<!-- 文章归档组件,按年份和月份展示文章列表,包含贡献图表和分页功能 -->
 <script setup lang="ts">
 import { withBase } from "vitepress";
 import { computed, ref, onMounted, nextTick, watch } from "vue";
@@ -40,6 +42,12 @@ const loadCurrentPage = () => {
     const savedIndex = parseInt(saved, 10);
     if (!isNaN(savedIndex) && savedIndex >= 0 && sortedYears.value.length > 0 && savedIndex < sortedYears.value.length) {
       currentPage.value = savedIndex;
+    }
+  } else {
+    const currentYear = new Date().getFullYear().toString();
+    const currentIndex = sortedYears.value.indexOf(currentYear);
+    if (currentIndex !== -1) {
+      currentPage.value = currentIndex;
     }
   }
 };

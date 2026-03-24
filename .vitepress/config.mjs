@@ -12,7 +12,7 @@ export default defineConfig({
   markdown: {
     image: {
       // 开启图片懒加载
-      lazyLoading: true
+      lazyLoading: true,
     },
     lineNumbers: true,
   },
@@ -40,7 +40,7 @@ export default defineConfig({
     darkModeSwitchLabel: '明暗切换',
     outline: {
       level: [1,2,3],
-      label: '本章目录'
+      label: '本章大纲'
     },
     logo: "/img/favicon.ico",
     nav: nav,

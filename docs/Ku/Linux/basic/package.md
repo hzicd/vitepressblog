@@ -13,7 +13,7 @@ title: 软件包管理
 ### 2.1 YUM与DNF的区别与兼容
 - YUM：CentOS 7及更早版本默认工具，基于Python 2开发，存在依赖解析效率低、内存占用大等问题；CentOS 8+/Alma/Oracle Linux 8+ 仍保留yum命令（实际为dnf的软链接），兼容原有yum语法。    
 
-<img src="/img/img_linux/yum1.png" alt="图片丢失了" width="800px" height="300px">
+<img src="/img/img_linux/yum1.webp" alt="图片丢失了" width="800px" height="300px">
 
 - DNF：CentOS 8+/Alma/Oracle Linux 8+ 默认核心工具，基于Python 3开发，优化了依赖解析逻辑，速度更快、内存占用更低，支持更多新特性（如模块化管理）。
 - 总之，yum和dnf命令可混用（除部分新特性外），日常使用可以理解为`yum` = `dnf`。

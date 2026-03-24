@@ -1,3 +1,4 @@
+<!-- 文章卡片组件,展示文章标题、摘要、封面图、作者、日期、标签等信息 -->
 <script setup lang="ts">
 import { computed, ref, onMounted } from "vue";
 

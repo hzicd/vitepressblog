@@ -9,7 +9,7 @@ title: 文件与目录结构
 
 ## 目录结构
 
-<img src="/img/img_linux/file1.png" alt="图片丢失了" width="800px" height="300px">  
+<img src="/img/img_linux/file1.webp" alt="图片丢失了" width="800px" height="300px">  
 
 ::: details 目录结构详解
 
@@ -38,7 +38,7 @@ title: 文件与目录结构
 - `ll`等同于`ls -l`，一般系统会默认设置有别名 [什么是别名?→](/Ku/Linux/basic/filesystem.md#目录篇)
 :::
 
-<img src="/img/img_linux/file2.png" alt="图片丢失了" width="800px" height="300px">
+<img src="/img/img_linux/file2.webp" alt="图片丢失了" width="800px" height="300px">
 
 ::: details 文件类型与权限
 ### 文件权限
@@ -123,7 +123,7 @@ title: 文件与目录结构
 - block：文件数据实际存储的地方，可以理解为文件的实际内容存储区域
 :::  
 
-<img src="/img/img_linux/file3.png" alt="图片丢失了" width="800px" height="300px">  
+<img src="/img/img_linux/file3.webp" alt="图片丢失了" width="800px" height="300px">  
 
 ::: info 关于删除 `rm -rf`
 

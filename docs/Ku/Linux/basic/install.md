@@ -17,12 +17,12 @@ title: 安装和SSH配置
 
 ::: details 官网下载Vmware图文教程合集（急用不推荐）
 1. <https://www.vmware.com>(挂上梯子更快) 
-<img src="/img/img_linux/vm1.png" alt="图片丢失了" width="300px" height="300px">  
-2. <img src="/img/img_linux/vm2.png" alt="图片丢失了" width="300px" height="300px">  
-3. <img src="/img/img_linux/vm3.png" alt="图片丢失了" width="300px" height="300px">  
-4. <img src="/img/img_linux/vm4.png" alt="图片丢失了" width="300px" height="300px">  
-5. <img src="/img/img_linux/vm5.png" alt="图片丢失了" width="300px" height="300px">  
-6. <img src="/img/img_linux/vm6.png" alt="图片丢失了" width="300px" height="300px">  
+<img src="/img/img_linux/vm1.webp" alt="图片丢失了" width="300px" height="300px">  
+2. <img src="/img/img_linux/vm2.webp" alt="图片丢失了" width="300px" height="300px">  
+3. <img src="/img/img_linux/vm3.webp" alt="图片丢失了" width="300px" height="300px">  
+4. <img src="/img/img_linux/vm4.webp" alt="图片丢失了" width="300px" height="300px">  
+5. <img src="/img/img_linux/vm5.webp" alt="图片丢失了" width="300px" height="300px">  
+6. <img src="/img/img_linux/vm6.webp" alt="图片丢失了" width="300px" height="300px">  
 - 其实到这里应该可以下载了，但下载的时候还让你填地址信息，后面等待审核通过才能下载！！！
 
 
@@ -30,7 +30,7 @@ title: 安装和SSH配置
 
 ::: details 关于Vmware的汉化
 - 鼠标右键vmware图标，选择“属性”，在“目标”最后面添加`--locale zh_CN`，注意双引号后面要有一个空格。点击下应用不报错，就成功了。图示如下：
-<img src="/img/img_linux/vm7.png" alt="图片丢失了" width="300px" height="300px">      
+<img src="/img/img_linux/vm7.webp" alt="图片丢失了" width="300px" height="300px">      
 --- 
   
 - 为什么添加了空格还是没用?  
@@ -48,42 +48,42 @@ title: 安装和SSH配置
 ## 创建虚拟机
 ::: details 图文教程合集
 
-<img src="/img/img_linux/vm8.png" alt="图片丢失了" width="300px" height="300px">      
-<img src="/img/img_linux/vm9.png" alt="图片丢失了" width="300px" height="300px">      
-<img src="/img/img_linux/vm10.png" alt="图片丢失了" width="300px" height="300px">      
-<img src="/img/img_linux/vm11.png" alt="图片丢失了" width="300px" height="300px">      
+<img src="/img/img_linux/vm8.webp" alt="图片丢失了" width="300px" height="300px">      
+<img src="/img/img_linux/vm9.webp" alt="图片丢失了" width="300px" height="300px">      
+<img src="/img/img_linux/vm10.webp" alt="图片丢失了" width="300px" height="300px">      
+<img src="/img/img_linux/vm11.webp" alt="图片丢失了" width="300px" height="300px">      
 这里版本选择你下载镜像那个名字，如果找不到下拉到下面`其他Linux6.x内核 64位`
-<img src="/img/img_linux/vm12.png" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm12.webp" alt="图片丢失了" width="300px" height="300px">
 
-<img src="/img/img_linux/vm14.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm15.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm16.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm17.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm18.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm19.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm20.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm21.png" alt="图片丢失了" width="300px" height="300px">  
+<img src="/img/img_linux/vm14.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm15.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm16.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm17.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm18.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm19.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm20.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm21.webp" alt="图片丢失了" width="300px" height="300px">  
 
 - 最后无脑下一步起一个名字，点击完成就OK了。
 :::  
 ## 安装Linux
 ::: details 图文教程合集
-<img src="/img/img_linux/vm22.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm23.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm24.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm25.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm26.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm27.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm28.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm29.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm30.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm31.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm32.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm33.png" alt="图片丢失了" width="300px" height="300px">  
+<img src="/img/img_linux/vm22.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm23.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm24.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm25.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm26.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm27.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm28.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm29.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm30.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm31.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm32.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm33.webp" alt="图片丢失了" width="300px" height="300px">  
 
 - 最后一步，关闭KDUMP（随意），设置一下Root密码（下面的的允许SSH登录打勾），最后点击安装静静等待坤时后，等待右下角的重启系统变蓝  
 - 启动后，随便创建一个用户登陆，就安装好了。
-<img src="/img/img_linux/vm34.png" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm34.webp" alt="图片丢失了" width="300px" height="300px">
 :::
 
 # 配置SSH客户端
@@ -100,13 +100,13 @@ title: 安装和SSH配置
 :::
 
 ::: details 图文教程合集
-<img src="/img/img_linux/vm35.png" alt="图片丢失了" width="300px" height="300px">  
+<img src="/img/img_linux/vm35.webp" alt="图片丢失了" width="300px" height="300px">  
 
 - linux网络配置，在右上角有线设置 (用root用户登录)  
 
-<img src="/img/img_linux/vm36.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm37.png" alt="图片丢失了" width="300px" height="300px">
-<img src="/img/img_linux/vm38.png" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm36.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm37.webp" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/vm38.webp" alt="图片丢失了" width="300px" height="300px">
 
 :::
 
@@ -119,11 +119,11 @@ title: 安装和SSH配置
 
 :::
 ::: details 图文教程合集
-<img src="/img/img_linux/ssh1.png" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/ssh1.webp" alt="图片丢失了" width="300px" height="300px">
 
-<img src="/img/img_linux/ssh2.png" alt="图片丢失了" width="300px" height="300px">  
+<img src="/img/img_linux/ssh2.webp" alt="图片丢失了" width="300px" height="300px">  
 
 - 到这里显示这样就链接成功了  
 
-<img src="/img/img_linux/ssh3.png" alt="图片丢失了" width="300px" height="300px">
+<img src="/img/img_linux/ssh3.webp" alt="图片丢失了" width="300px" height="300px">
 :::

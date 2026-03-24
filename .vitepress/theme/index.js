@@ -4,6 +4,7 @@ import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import './style.css'
 import './rainbow.css'
 import './blur.css'
+import './transparent.css'
 import './custom-block.css'
 import './vp-code-title.css'
 import confetti from './components/confetti.vue'
@@ -15,6 +16,9 @@ import ContributeChart from './components/ContributeChart.vue'
 import TagCard from './components/TagCard.vue'
 import CalendarCard from './components/CalendarCard.vue'
 import SimpleBanner from './components/SimpleBanner.vue'
+import TextSwitch from './components/TextSwitch.vue'
+import Sakura from './components/Sakura.vue'
+import FireworksBackground from './components/FireworksBackground.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -36,8 +40,11 @@ export default {
     app.component('TagCard', TagCard)
     app.component('CalendarCard', CalendarCard)
     app.component('SimpleBanner', SimpleBanner)
+    app.component('TextSwitch', TextSwitch)
+    app.component('Sakura', Sakura)
+    app.component('FireworksBackground', FireworksBackground)
 
-    // 添加全局密码保护脚本和NProgress配置
+    // 添加全局密码保护脚本和 NProgress 配置
     if (typeof window !== 'undefined') {
       // 配置进度条
       NProgress.configure({ showSpinner: false })

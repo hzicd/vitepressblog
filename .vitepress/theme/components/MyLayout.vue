@@ -1,13 +1,15 @@
 <!-- .vitepress/theme/MyLayout.vue -->
+<!-- 自定义布局组件,扩展默认主题,添加星星背景、返回按钮和阅读进度条 -->
 <script setup>
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { nextTick, provide, ref, onMounted, onUnmounted } from 'vue'
 import BackButton from './BackButton.vue'
 
-const { isDark } = useData()
+const { isDark, frontmatter } = useData()
 const route = useRoute()
 const scrollProgress = ref(0)
+const hasScrolled = ref(false)
 
 const updateScrollProgress = () => {
   if (typeof window === 'undefined') return
@@ -16,6 +18,8 @@ const updateScrollProgress = () => {
   const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
   const progress = (scrollTop / scrollHeight) * 100
   scrollProgress.value = Math.min(Math.max(progress, 0), 100)
+  
+  hasScrolled.value = scrollTop > 0
 }
 
 onMounted(() => {
@@ -67,14 +71,13 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
 </script>
 
 <template>
-  <div class="layout-container">
-    <!-- 文章阅读进度条 -->
-    <div class="reading-progress" :style="{ width: `${scrollProgress}%` }"></div>
+  <div class="layout-container" :class="{ 'transparent-nav': frontmatter.transparentNav, 'has-scrolled': hasScrolled }">
     <DefaultTheme.Layout>
       <template #nav-bar-content-before>
         <BackButton />
       </template>
     </DefaultTheme.Layout>
+    <div class="reading-progress" :style="{ width: `${scrollProgress}%` }"></div>
   </div>
 </template>
 
@@ -124,5 +127,20 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
 /* 修正因视图过渡导致的按钮图标偏移 */
 .VPSwitchAppearance .check .icon {
   top: -2px;
+}
+
+/* 导航栏底部线条控制 */
+.layout-container:not(.has-scrolled) .VPNavBar {
+  border-bottom: none !important;
+}
+
+.layout-container.has-scrolled .VPNavBar {
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+  transition: border-bottom 0.3s ease;
+}
+
+/* 暗色模式下 footer 透明化，让星空背景透过显示 */
+.dark .VPFooter {
+  background-color: transparent !important;
 }
 </style>

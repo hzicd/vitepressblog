@@ -9,7 +9,12 @@ title: 开发日志归档
 
 const posts = [
   {
-  url: "/Development_log/log/2026-29",
+  url: "/Development_log/log/2026-3-19",
+  title: "美化页面",
+  date: "2026-03-19"
+},
+  {
+  url: "/Development_log/log/2026-2-9",
   title: "超级美化",
   date: "2026-02-9"
 },
@@ -223,7 +228,7 @@ const posts = [
   .archives-decoration-top img {
     width: 60px;
     height: 60px;
-    margin-right: -7px;
+    margin-right: -16px;
   }
 
   .archives-decoration-top img:last-child {
@@ -254,20 +259,20 @@ const posts = [
 
 <div class="archives-container archives-container--custom-margin">
   <div class="archives-decoration-top">
-    <img src="/img/xxgxs.png" alt="cxcr" />
-    <img src="/img/xxcr.png" alt="dadaguai" />
-    <img src="/img/cxcr.png" alt="hxcr" />
-    <img src="/img/kxcr.png" alt="jialuo" />
-    <img src="/img/txcr.png" alt="kxcr" />
-    <img src="/img/jialuo.png" alt="txcr" />
-    <img src="/img/hxcr.png" alt="xxcr" />
-    <img src="/img/dadaguai.png" alt="xxgxs" />
+    <img src="/img/img_bg/xxgxs.webp" alt="cxcr" />
+    <img src="/img/img_bg/xxcr.webp" alt="dadaguai" />
+    <img src="/img/img_bg/cxcr.webp" alt="hxcr" />
+    <img src="/img/img_bg/kxcr.webp" alt="jialuo" />
+    <img src="/img/img_bg/txcr.webp" alt="kxcr" />
+    <img src="/img/img_bg/jialuo.webp" alt="txcr" />
+    <img src="/img/img_bg/hxcr.webp" alt="xxcr" />
+    <img src="/img/img_bg/dadaguai.webp" alt="xxgxs" />
   </div>
   <div class="archives-decoration-bottom-left">
-    <img src="/img/tzjj.png" alt="decoration bottom left" />
+    <img src="/img/img_bg/tzjj.webp" alt="decoration bottom left" />
   </div>
   <div class="archives-decoration-bottom">
-    <img src="/img/zbs.png" alt="decoration bottom" />
+    <img src="/img/img_bg/zbs.webp" alt="decoration bottom" />
   </div>
   <ArchivesUI :posts="posts" :title="$frontmatter.title"/>
 </div>
