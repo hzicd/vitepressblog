@@ -108,9 +108,9 @@ export default {
             collapsed: false,
             items: [
                 { text: 'Docker 简介与安装', link: '/Ku/Docker/basic/intro.md' },
-                { text: '核心概念（镜像、容器、仓库）', link: '/Ku/Docker/basic/concept.md' },
-                { text: '常用命令', link: '/Ku/Docker/basic/command.md' },
-                { text: 'Dockerfile 基础', link: '/Ku/Docker/basic/dockerfile.md' },
+                { text: '核心概念（镜像、仓库）', link: '/Ku/Docker/basic/concept.md' },
+                { text: '命令与容器', link: '/Ku/Docker/basic/command.md' },
+                { text: 'Dockerfile 基础', link: '/Ku/Docker/basic/dockerfiles.md' },
                 { text: '数据卷与挂载', link: '/Ku/Docker/basic/volume.md' },
                 { text: '网络基础', link: '/Ku/Docker/basic/network.md' }
             ]

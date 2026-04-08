@@ -38,39 +38,28 @@ title: 代码块的进阶玩法
 <div>跪求</div>
 <div>放我一马</div>
 ```
-
+::: warning 警告
+- 在使用`// [!code xxxx]`语法时候，需注意两点
+1. 代码块第一个```后面必须有说明
+2. 必须注释生效` #  // [!code xxxx]`
+:::
 ## 聚焦  
 示例 1：输入
 ````
 ```python
-for i in range(1,100):
-    print('520')  // [! code focus]
-    print('I Love You')
+for i in range(1,100): 
+    print('520')  
+    print('I Love You')  #  // [!code focus]
 ``` 
 ````
-示例 2：输入
-
-python{}   这里多了一个`{}`   
-for i in range(1,100):    
-    // [!code focus]  聚焦代码不在一行非标准玄乎写法  
-print('520')  
-print('I Love You')
-
 
 输出效果：
-```python{} 
-for i in range(1,100):   
-   // [!code focus]
+```python
+for i in range(1,100):    
      print('520')
-print('I Love You') ,  
+print('I Love You')   #  // [!code focus]
 ``` 
-:::warning 警告
-示例 1 可能不会生效，ai说这不是markdown官方通用的聚焦语法。我这里能出效果是因为，这应该是Microsoft Docs（微软）平台的效果，或者是浏览器渲染的效果。 
 
-我这里的示例 1 输入是标准写法，不一定生效，示例 2 是玄乎写法能渲染出效果。  
-
-但是我目前还是没研究明白，`// [!code xxxx]` 语法标准怎么写，到底怎么可以生效，一种可能是被识别成了文档不生效和 `{}` 没加，另一种原因就是插件渲染问题了。下面讲关于这 `// [!code xxxx]` 语法的只能自己捣鼓用玄乎的方法尝试了
-:::
 
 ## 增减
 示例1：
@@ -82,27 +71,24 @@ print('I Love You') ,
 ```
 示例2：在该行插入`// [!code --]` 或者 `// [!code ++]`
 
-```
+```python
 for i in rang(1,10):
     for j in rang(1,i+1):  
-        // [!code --]
-    if j>i :    
+    if j>i :    #  // [!code --]
         print(f'{j}*{i}={i*j}',end='') 
-            // [!code ++]
-print('')
+print('')     #  // [!code ++]
 ```
 
 ## 错误和警告
 示例1：在该行插入`// [!code error]` 或者 `// [!code warning]`
 
-```
+```python
 for i in rang(1,10):
     for j in rang(1,i+1):  
-        // [!code error]  
-    if j>i :    
+    if j>i :    #  // [!code error]
         print(f'{j}*{i}={i*j}',end='') 
             // [!code warning]  
-print('')
+print('')     #  // [!code warning]
 ```
 ## 代码组
 示例：输入

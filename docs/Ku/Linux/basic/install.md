@@ -127,3 +127,106 @@ title: 安装和SSH配置
 
 <img src="/img/img_linux/ssh3.webp" alt="图片丢失了" width="300px" height="300px">
 :::
+
+::: warning 免密登录
+- 无需密码登录，通过公钥实现连接
+- 相关命令：`ssh-keygen` `ssh-copy-id`
+:::
+
+::: details 免密登陆原理
+- 可以把私钥想象成一把`钥匙`，公钥想象成一把`锁`。想象钥匙开锁的场景。  
+
+<img src="/img/img_linux/mianmi1.webp" alt="图片丢失了" width="500px" height="300px">
+
+:::
+```bash
+# 1. 在本机电脑执行ssh-keygen命令，生成密钥对  # // [!code error]
+C:\Users\Administrator>ssh-keygen    # // [!code error]
+# 生成密钥对，下面提示信息直接默认回车，之后会生成两个文件，一个是私钥，一个是公钥
+# 私钥不用管，主要是公钥
+Generating public/private rsa key pair.
+Enter file in which to save the key (C:\Users\Administrator/.ssh/id_rsa):  
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in C:\Users\Administrator/.ssh/id_rsa.     # 私钥路径
+Your public key has been saved in C:\Users\Administrator/.ssh/id_rsa.pub.    # 公钥路径
+The key fingerprint is:
+SHA256:ZazErE/DnnRpGatGAMvnIH63Nz5/Ol6NcjXmz42+wxc administrator@WIN-6BM16DKLGLM
+The key's randomart image is:
++---[RSA 3072]----+
+|    .            |
+|   . o o .       |
+|  . + o + =      |
+| . . + = + =     |
+|  . . + S *   +  |
+|   . . B *   * E |
+|      . O . +.o .|
+|       +...+. o+o|
+|        .+++ .+++|
++----[SHA256]-----+    
+```
+```bash
+
+# 2. 安装ssh-copy-id工具 （因为本机是windows，如果是linux，不需要安装，跳过这一步直接执行3步骤,挂上梯安）  // [!code error]
+winget install --source winget axeprpr.SSHCopyID    # // [!code error]  
+
+# 3. 将公钥上传到服务器上   // [!code error]
+ssh-copy-id user@服务器IP # 我这里的user是root，服务器IP是192.168.73.64
+
+# 2和3步骤目的是把公钥上传到服务器的~/.ssh/authorized_keys文件中  // [!code warning]
+# 你完全可以手动登陆服务器找到这个文件把公钥内容复制到进去  // [!code warning]
+
+
+# 4. 直接链接测试   // [!code error]
+C:\Users\Administrator>ssh root@192.168.73.64
+Web console: https://localhost:9090/ or https://192.168.73.64:9090/
+
+Last login: Fri Apr  3 13:11:02 2026 from 192.168.73.62
+Web console: https://localhost:9090/ or https://192.168.73.64:9090/
+
+Last login: Fri Apr  3 13:11:02 2026 from 192.168.73.62
+          __wgliliiligw_,              root@rocky
+       _williiiiiiliilililw,           ----------
+     _%iiiiiilililiiiiiiiiiii_         OS: Rocky Linux 10.0 (Red Quartz) x86_64
+   .Qliiiililiiiiiiililililiilm.       Host: VMware Virtual Platform
+  _iiiiiliiiiiililiiiiiiiiiiliil,      Kernel: Linux 6.12.0-55.39.1.el10_0.x86_64
+ .lililiiilililiiiilililililiiiii,     Uptime: 8 hours, 55 mins
+_liiiiiiliiiiiiiliiiiiF{iiiiiilili,    Packages: 1264 (rpm)
+jliililiiilililiiili@`  ~ililiiiiiL    Shell: bash 5.2.26
+iiiliiiiliiiiiiili>`      ~liililii    Display (Virtual-1): 1280x799 @ 60 Hz
+liliiiliiilililii`         -9liiiil    Terminal: /dev/pts/2
+iiiiiliiliiiiii~             "4lili    CPU: 2 x Intel(R) Core(TM) i5-9300H (2) @ 2.40 GHz
+4ililiiiiilil~|      -w,       )4lf    GPU: VMware SVGA II Adapter
+-liiiiililiF'       _liig,       )'    Memory: 1017.24 MiB / 3.54 GiB (28%)
+ )iiiliii@`       _QIililig,           Swap: 0 B / 4.00 GiB (0%)
+  )iiii>`       .Qliliiiililw          Disk (/): 2.10 GiB / 9.94 GiB (21%) - xfs
+   )<>~       .mliiiiiliiiiiil,        Disk (/data): 719.25 MiB / 29.94 GiB (2%) - xfs
+            _gllilililiililii~         Disk (/usr): 4.78 GiB / 9.94 GiB (48%) - xfs
+           giliiiiiiiiiiiiT`           Disk (/var): 2.60 GiB / 11.94 GiB (22%) - xfs
+          -^~$ililili@~~'              Local IP (ens160): 192.168.73.64/24
+                                       Locale: C
+
+
+
+root@rocky:~#
+```
+
+## 客户端免密登陆
+<img src="/img/img_linux/mianmi.webp" alt="图片丢失了" width="500px" height="300px">
+
+
+:::  tip 思考
+- 如果5台Linux服务器，如何互相之间实现免密登录，免密传输,同步文件？
+# 答案
+- 本质上`ssh`登陆，`ftp`传输文件， `rsync`同步文件 ，`scp`传输文件，都是走的`ssh协议`，只需要打通`ssh`通道即可
+
+1. 5台服务器同时执行`ssh-keygen`命令，生成自己密钥对  
+2. 收集5台服务器的公钥`id_rsa.pub`文件，把公钥内容复制到一个命名为`authorized_keys`文件中
+3. 把收集的`authorized_keys`替换每一台服务器的`~/.ssh/authorized_keys`文件
+
+- 每台服务器都有5把锁，只需要开起一把锁就可以打通ssh通道，无需在意另外4把锁。
+- 当然自己可以开自己的锁，自己链接自己（纯玩操作）
+  
+
+<img src="/img/img_linux/ssh4.webp" alt="图片丢失了" width="800px" height="300px">
+:::
