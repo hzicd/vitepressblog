@@ -9,13 +9,15 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const initialLoaderHTML = fs.readFileSync(path.resolve(__dirname, 'initial-loader.html'), 'utf-8')
 
-// Vite 插件：dev 和 build 都生效
+function injectLoader(html) {
+  return html.replace(/<\/body>/, `${initialLoaderHTML}</body>`)
+}
+
+// Vite 插件：dev 模式生效（处理 index.html）
 function initialLoaderPlugin() {
   return {
     name: 'vitepress-initial-loader',
-    transformIndexHtml(html) {
-      return html.replace(/<\/body>/, `${initialLoaderHTML}</body>`)
-    }
+    transformIndexHtml: injectLoader
   }
 }
 
@@ -74,6 +76,10 @@ export default defineConfig({
       { icon: 'qq', link: 'https://qm.qq.com/cgi-bin/qm/qr?k=ZtqABPum8lwqzUbX-JOwQhMOqowFYYqs' },
 
     ]
+  },
+  // build 模式：对每个生成的页面 HTML 注入 loader
+  transformHtml(code) {
+    return injectLoader(code)
   },
   vite: {
     plugins: [
