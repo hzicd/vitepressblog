@@ -23,6 +23,9 @@ const updateScrollProgress = () => {
 }
 
 onMounted(() => {
+  // Vue 已就绪，移除 HTML 中的初始 loader
+  if (window.__removeInitialLoader) window.__removeInitialLoader()
+
   window.addEventListener('scroll', updateScrollProgress)
   updateScrollProgress()
 })

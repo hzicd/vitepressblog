@@ -25,7 +25,7 @@ const stickyPosts = [
     date: '2026-01-13',
     author: 'SongG',
     description: '介绍国内可用的Docker镜像源配置方法，创建个人镜像仓库解决Docker Hub拉取和推送镜像问题',
-    coverImg: '/img/img_docker/dt2.png',
+    coverImg: '/img/img_docker/dt2.webp',
     tags: ['Docker', '镜像配置'],
     sticky: 1,
     titleTag: '推荐',
@@ -36,7 +36,7 @@ const stickyPosts = [
     date: '2025-11-26',
     author: 'SongG',
     description: '分享个人对持续集成和持续部署(CI/CD)原理的理解和实践经验',
-    coverImg: '/img/cicd3.png',
+    coverImg: '/img/img_lqbz/cicd3.webp',
     tags: ['CI/CD', 'DevOps'],
     sticky: 2,
   }

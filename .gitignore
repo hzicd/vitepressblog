@@ -3,4 +3,6 @@ dist
 deploy_log.txt
 deploy.py
 dist.zip
-code.md
+dist.tar
+CLAUDE.md
+test.txt

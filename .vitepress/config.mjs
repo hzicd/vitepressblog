@@ -2,7 +2,22 @@ import { defineConfig } from 'vitepress'
 import nav from './nav.mjs'
 import sidebar from './sidebar.mjs'
 import vitepressProtectPlugin from "vitepress-protect-plugin"
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const initialLoaderHTML = fs.readFileSync(path.resolve(__dirname, 'initial-loader.html'), 'utf-8')
+
+// Vite 插件：dev 和 build 都生效
+function initialLoaderPlugin() {
+  return {
+    name: 'vitepress-initial-loader',
+    transformIndexHtml(html) {
+      return html.replace(/<\/body>/, `${initialLoaderHTML}</body>`)
+    }
+  }
+}
 
 export default defineConfig({
   
@@ -62,6 +77,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+      initialLoaderPlugin(),
       vitepressProtectPlugin({
         disableF12: false, // 禁用F12开发者模式
         disableCopy: false, // 禁用文本复制

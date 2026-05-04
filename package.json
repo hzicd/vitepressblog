@@ -5,10 +5,14 @@
     "echarts": "^6.0.0",
     "vitepress": "^1.6.3"
   },
+  "engines": {
+    "node": "v22.18.0",
+    "npm": "10.9.3"
+  },
   "scripts": {
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
   },
   "dependencies": {
     "@types/three": "^0.183.1",

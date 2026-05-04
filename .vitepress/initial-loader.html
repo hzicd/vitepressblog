@@ -1,0 +1,317 @@
+<div id="__vp_initial_loader" style="position:fixed;inset:0;z-index:99999;background-color:#050a14;display:flex;justify-content:center;align-items:center;font-family:'Segoe UI','Microsoft YaHei',sans-serif;">
+  <style scoped>
+    #__vp_initial_loader {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #__vp_loading_canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #__vp_initial_loader .loading-text-container {
+      position: absolute;
+      bottom: 10%;
+      z-index: 2;
+      text-align: center;
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+    #__vp_initial_loader .loading-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      margin-bottom: 5px;
+      color: #ffeb3b;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <canvas id="__vp_loading_canvas"></canvas>
+
+  <div class="loading-text-container">
+    <div class="loading-title">全速前进中<span id="__vp_dots">...</span></div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('__vp_loading_canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width, height, cx, cy;
+      let time = 0;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        cx = width / 2;
+        cy = height / 2;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const dotsElement = document.getElementById('__vp_dots');
+      let dotCount = 0;
+      const dotsTimer = setInterval(() => {
+        dotCount = (dotCount + 1) % 4;
+        dotsElement.innerText = '.'.repeat(dotCount);
+      }, 300);
+
+      // roundRect polyfill
+      if (!ctx.roundRect) {
+        ctx.roundRect = function(x, y, w, h, r) {
+          if (typeof r === 'number') r = { tl: r, tr: r, br: r, bl: r };
+          ctx.beginPath();
+          ctx.moveTo(x + r.tl, y);
+          ctx.lineTo(x + w - r.tr, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r.tr);
+          ctx.lineTo(x + w, y + h - r.br);
+          ctx.quadraticCurveTo(x + w, y + h, x + w, y + h - r.br);
+          ctx.lineTo(x + r.bl, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r.bl);
+          ctx.lineTo(x, y + r.tl);
+          ctx.quadraticCurveTo(x, y, x + r.tl, y);
+          ctx.closePath();
+        };
+      }
+
+      // --- 速度线系统 (放慢步长) ---
+      class SpeedLine {
+        constructor() {
+          this.reset(true);
+        }
+        reset(randomize = false) {
+          this.angle = Math.random() * Math.PI * 2;
+          this.distance = randomize ? Math.random() * Math.max(width, height) : 20;
+          this.speed = Math.random() * 7 + 8;
+          this.length = Math.random() * 50 + 30;
+          this.alpha = Math.random() * 0.3 + 0.1;
+        }
+        update() {
+          this.distance += this.speed;
+          if (this.distance > Math.max(width, height)) this.reset();
+        }
+        draw() {
+          const x1 = cx + Math.cos(this.angle) * this.distance;
+          const y1 = cy + Math.sin(this.angle) * this.distance;
+          const x2 = cx + Math.cos(this.angle) * (this.distance + this.length);
+          const y2 = cy + Math.sin(this.angle) * (this.distance + this.length);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${this.alpha})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      }
+      const lines = Array.from({ length: 100 }, () => new SpeedLine());
+
+      // --- 优化版：精准定位披风 (放慢频率) ---
+      function drawCapeFixed(x, y, angle, time) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        const grad = ctx.createLinearGradient(0, 0, -220, 0);
+        grad.addColorStop(0, '#D32F2F');
+        grad.addColorStop(0.6, '#B71C1C');
+        grad.addColorStop(1, '#7B1111');
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(-15, -30);
+        ctx.lineTo(-15, 30);
+
+        const flutter = Math.sin(time * 0.15) * 10;
+        const tailWave = Math.cos(time * 0.12) * 15;
+
+        ctx.bezierCurveTo(-100, 45, -160, 60 + flutter, -230, 40 + tailWave);
+        ctx.quadraticCurveTo(-200, 0, -230, -40 + flutter);
+        ctx.bezierCurveTo(-160, -60 + tailWave, -100, -45, -15, -30);
+
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-40, -10);
+        ctx.lineTo(-180, -20 + tailWave);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // --- 动作优化：超人冲刺姿势 (放慢微颤) ---
+      function drawCharacter(x, y, time) {
+        const bodyAngle = -Math.PI / 8;
+
+        drawCapeFixed(x, y, bodyAngle, time);
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(bodyAngle);
+
+        // 2. 向前冲出的右拳 (放慢震动频率)
+        ctx.save();
+        const vibration = Math.sin(time * 0.3) * 1.2;
+        ctx.translate(70 + vibration, -45);
+        ctx.fillStyle = '#5C908E';
+        ctx.strokeStyle = '#2A3C3B';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(-45, -12, 65, 24, 12);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#324545';
+        ctx.beginPath();
+        ctx.arc(20, 0, 18, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // 3. 躯干
+        ctx.fillStyle = '#5C908E';
+        ctx.strokeStyle = '#2A3C3B';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(-45, -30, 95, 85, 25);
+        ctx.fill(); ctx.stroke();
+
+        // 4. 头盔与面部
+        ctx.save();
+        ctx.translate(0, -45);
+
+        // --- 头上两根天线 (放慢晃动频率) ---
+        ctx.save();
+        ctx.strokeStyle = '#2A3C3B';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        const antennaShake = Math.sin(time * 0.1) * 2;
+        // 第一根天线 (左)
+        ctx.beginPath();
+        ctx.moveTo(-25, -55);
+        ctx.quadraticCurveTo(-35, -85, -50 + antennaShake, -95);
+        ctx.stroke();
+        ctx.fillStyle = '#324545';
+        ctx.beginPath(); ctx.arc(-50 + antennaShake, -95, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // 第二根天线 (右)
+        ctx.beginPath();
+        ctx.moveTo(10, -58);
+        ctx.quadraticCurveTo(5, -88, -15 + antennaShake, -100);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(-15 + antennaShake, -100, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // 头盔主体
+        ctx.fillStyle = '#5C908E';
+        ctx.beginPath();
+        ctx.roundRect(-70, -62, 140, 125, 55);
+        ctx.fill(); ctx.stroke();
+        // 屏幕
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.roundRect(-52, -52, 104, 34, 10);
+        ctx.fill();
+        // 心电图
+        ctx.strokeStyle = '#00e5ff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-45, -35);
+        for (let i = 0; i < 6; i++) {
+          ctx.lineTo(-38 + i * 15, -35 + (i % 2 === 0 ? -8 : 8));
+        }
+        ctx.stroke();
+
+        // 脸部
+        ctx.fillStyle = '#FFDFC4';
+        ctx.beginPath();
+        ctx.roundRect(-54, -15, 108, 80, 40);
+        ctx.fill();
+
+        // 表情
+        ctx.strokeStyle = '#1a1a1a';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-42, -5); ctx.lineTo(-12, 5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(42, -5); ctx.lineTo(12, 5); ctx.stroke();
+
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath(); ctx.ellipse(-26, 20, 14, 19, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(26, 20, 14, 19, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.arc(-20, 20, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(32, 20, 6, 0, Math.PI * 2); ctx.fill();
+
+        // 嘴巴
+        ctx.strokeStyle = '#8D6E63';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-10, 48);
+        ctx.lineTo(15, 52);
+        ctx.stroke();
+
+        // 腮红
+        ctx.fillStyle = 'rgba(255, 120, 120, 0.35)';
+        ctx.beginPath(); ctx.ellipse(-45, 38, 10, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(45, 38, 10, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // 5. 腰带与笑脸
+        ctx.fillStyle = '#FFF';
+        ctx.fillRect(-40, 32, 80, 15);
+        ctx.strokeRect(-40, 32, 80, 15);
+        ctx.fillStyle = '#FFD600';
+        ctx.beginPath(); ctx.arc(0, 39, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.arc(-5, 36, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(5, 36, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 42, 8, 0, Math.PI, false); ctx.stroke();
+
+        // 6. 后摆的左手
+        ctx.fillStyle = '#324545';
+        ctx.beginPath();
+        ctx.ellipse(-52, 12, 16, 11, bodyAngle, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function animate() {
+        time++;
+        const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(width, height));
+        bgGrad.addColorStop(0, '#0d1b2a');
+        bgGrad.addColorStop(1, '#02050a');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        lines.forEach(l => { l.update(); l.draw(); });
+
+        const charX = cx + Math.cos(time * 0.04) * 5;
+        const charY = cy + Math.sin(time * 0.06) * 8;
+
+        drawCharacter(charX, charY, time);
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      let rafId = requestAnimationFrame(animate);
+
+      // 暴露移除函数
+      window.__removeInitialLoader = () => {
+        const el = document.getElementById('__vp_initial_loader');
+        if (!el) return;
+        cancelAnimationFrame(rafId);
+        clearInterval(dotsTimer);
+        el.style.transition = 'opacity .4s';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 400);
+      };
+      // 10 秒兜底
+      setTimeout(window.__removeInitialLoader, 10000);
+    })();
+  </script>
+</div>
