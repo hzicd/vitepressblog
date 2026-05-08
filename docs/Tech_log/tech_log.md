@@ -20,6 +20,26 @@ import { ref, computed } from 'vue';
 
 const stickyPosts = [
   {
+    title: 'Ansible使用案例',
+    url: '/Tech_log/log/2026-5-7',
+    date: '2026-05-07',
+    author: 'SongG',
+    description: '介绍Ansible的基础使用方法，和案例讲解',
+    coverImg: '/img/img_lqbz/ansible.webp',
+    tags: ['Ansible'],
+    sticky: 4,
+  },
+  {
+    title: '传统Lvs+KeepAlived架构',
+    url: '/Tech_log/log/2026-5-6',
+    date: '2026-05-06',
+    author: 'SongG',
+    description: '介绍传统Lvs+KeepAlived架构的配置和使用方法，实现高可用的负载均衡',
+    coverImg: '/img/img_linux/linux_nat.webp',
+    tags: ['Lvs', 'KeepAlived'],
+    sticky: 3,
+  },
+  {
     title: '国内Docker镜像配置',
     url: '/Tech_log/log/2026-1-13',
     date: '2026-01-13',

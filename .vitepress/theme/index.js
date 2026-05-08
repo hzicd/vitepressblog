@@ -1,5 +1,6 @@
 import { h, nextTick, provide } from 'vue'
 import DefaultTheme from 'vitepress/theme'
+import { LiteTree } from '@lite-tree/vue'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import './style.css'
 import './rainbow.css'
@@ -43,6 +44,7 @@ export default {
     app.component('TextSwitch', TextSwitch)
     app.component('Sakura', Sakura)
     app.component('FireworksBackground', FireworksBackground)
+    app.component('LiteTree', LiteTree)
 
     // 添加全局密码保护脚本和 NProgress 配置
     if (typeof window !== 'undefined') {

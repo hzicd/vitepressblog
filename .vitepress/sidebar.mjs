@@ -112,7 +112,7 @@ export default {
                 { text: '命令与容器', link: '/Ku/Docker/basic/command.md' },
                 { text: 'Dockerfile 基础', link: '/Ku/Docker/basic/dockerfiles.md' },
                 { text: '数据卷与挂载', link: '/Ku/Docker/basic/volume.md' },
-                { text: '网络基础', link: '/Ku/Docker/basic/network.md' }
+                { text: '网络基础', link: '/Ku/Docker/basic/network.md' },
             ]
         },
         {

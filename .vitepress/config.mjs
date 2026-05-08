@@ -22,6 +22,13 @@ function initialLoaderPlugin() {
 }
 
 export default defineConfig({
+  vue: {
+    template: {
+      compilerOptions: {
+        whitespace: 'preserve',
+      },
+    },
+  },
   
   base: '/',
   title: "华子的博客",

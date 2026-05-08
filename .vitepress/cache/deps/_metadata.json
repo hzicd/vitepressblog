@@ -1,61 +1,67 @@
 {
-  "hash": "e52be3c4",
+  "hash": "dedbf0f8",
   "configHash": "d33f402a",
-  "lockfileHash": "c8b6a1a9",
-  "browserHash": "1d63ab49",
+  "lockfileHash": "65357492",
+  "browserHash": "794e46da",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "1d5d7072",
+      "fileHash": "c0e87bc5",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "1b3a7c4f",
+      "fileHash": "17b597f8",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "789b80e4",
+      "fileHash": "bd191868",
       "needsInterop": false
     },
     "vitepress-plugin-comment-with-giscus": {
       "src": "../../../node_modules/vitepress-plugin-comment-with-giscus/lib/giscus.js",
       "file": "vitepress-plugin-comment-with-giscus.js",
-      "fileHash": "2d5e0531",
+      "fileHash": "5868fdc3",
       "needsInterop": false
     },
     "medium-zoom": {
       "src": "../../../node_modules/medium-zoom/dist/medium-zoom.esm.js",
       "file": "medium-zoom.js",
-      "fileHash": "cac8636f",
+      "fileHash": "8df68db3",
       "needsInterop": false
     },
     "nprogress-v2/dist/index.js": {
       "src": "../../../node_modules/nprogress-v2/dist/index.js",
       "file": "nprogress-v2_dist_index__js.js",
-      "fileHash": "d83797b1",
+      "fileHash": "71f20ba1",
       "needsInterop": true
     },
     "canvas-confetti": {
       "src": "../../../node_modules/canvas-confetti/dist/confetti.module.mjs",
       "file": "canvas-confetti.js",
-      "fileHash": "6b98e5fc",
+      "fileHash": "5725341e",
       "needsInterop": false
     },
     "gsap": {
       "src": "../../../node_modules/gsap/index.js",
       "file": "gsap.js",
-      "fileHash": "d11ff4b0",
+      "fileHash": "e12a05a9",
       "needsInterop": false
     },
     "echarts": {
       "src": "../../../node_modules/echarts/index.js",
       "file": "echarts.js",
-      "fileHash": "ca53e7ef",
+      "fileHash": "da1c8d6e",
+      "needsInterop": false
+    },
+    "@lite-tree/vue": {
+      "src": "../../../node_modules/@lite-tree/vue/dist/index.mjs",
+      "file": "@lite-tree_vue.js",
+      "fileHash": "604de01c",
       "needsInterop": false
     }
   },
