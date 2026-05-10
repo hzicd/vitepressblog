@@ -80,7 +80,7 @@ export default defineConfig({
     socialLinks: [
       { icon: 'github', link: 'https://github.com/hzicd' },
       { icon: 'gitee', link: 'https://gitee.com/grith/vitepressblog' },
-      { icon: 'qq', link: 'https://qm.qq.com/cgi-bin/qm/qr?k=ZtqABPum8lwqzUbX-JOwQhMOqowFYYqs' },
+      { icon: 'gitlab', link: 'https://jihulab.com/SongG/myblog' },
 
     ]
   },

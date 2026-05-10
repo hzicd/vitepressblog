@@ -22,6 +22,33 @@ const props = defineProps({
   showArrow: {
     type: Boolean,
     default: true
+  },
+  showBottomImage: {
+    type: Boolean,
+    default: true
+  },
+  contentPosition: {
+    type: String,
+    default: 'center',
+    validator: (value: string) => {
+      return ['left', 'center', 'right', 'flex'].includes(value)
+    }
+  },
+  contentTop: {
+    type: String,
+    default: '50%'
+  },
+  contentLeft: {
+    type: String,
+    default: '50%'
+  },
+  contentRight: {
+    type: String,
+    default: 'auto'
+  },
+  contentBottom: {
+    type: String,
+    default: 'auto'
   }
 })
 
@@ -124,6 +151,20 @@ onMounted(() => {
     <!-- 半透明遮罩 - 修改颜色 -->
     <div class="banner-mask"></div>
 
+    <!-- 自定义内容插槽 -->
+    <div 
+      class="banner-content"
+      :class="`banner-content--${contentPosition}`"
+      :style="{
+        top: contentTop,
+        left: contentLeft,
+        right: contentRight,
+        bottom: contentBottom
+      }"
+    >
+      <slot></slot>
+    </div>
+
     <!-- 波浪动画 -->
     <div class="waves-container">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -141,7 +182,7 @@ onMounted(() => {
     </div>
 
     <!-- 底部图片 -->
-    <div class="bottom-image"></div>
+    <div v-if="showBottomImage" class="bottom-image"></div>
 
     <!-- 向下滚动提示 -->
     <div v-if="showScrollIndicator" class="scroll-indicator">
@@ -165,6 +206,44 @@ onMounted(() => {
   padding: 0;
   animation: bannerFadeIn 1s ease-out forwards;
   opacity: 0;
+}
+
+
+.banner-content {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.banner-content--left {
+  left: 5%;
+  transform: translateY(-50%);
+  justify-content: flex-start;
+}
+
+.banner-content--center {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  justify-content: center;
+}
+
+.banner-content--right {
+  right: 5%;
+  left: auto;
+  transform: translateY(-50%);
+  justify-content: flex-end;
+}
+
+.banner-content--flex {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  justify-content: space-between;
 }
 
 @keyframes bannerFadeIn {

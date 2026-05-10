@@ -4,7 +4,7 @@ sidebar: false
 aside: false
 title: 开发日志归档
 ---
-
+<SimpleBanner :showBottomImage="false" />
 <script setup>
 
 const posts = [
@@ -104,12 +104,12 @@ const posts = [
 /* 调整归档容器位置 */
 .archives-container {
   position: relative;
-  padding-top: 60px;
+  top: -25px;
 }
 
 .archives-decoration-top {
   position: absolute;
-  top: 0px;
+  top: -88px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -212,7 +212,7 @@ const posts = [
 
 @media (min-width: 769px) and (max-width: 1919px) {
   .archives-decoration-top {
-    top: 0px;
+    top: -88px;
     left: 47%;
     transform: translateX(-50%);
   }
@@ -220,11 +220,11 @@ const posts = [
 
 @media (max-width: 768px) {
   .archives-container {
-    padding-top: 23px;
+    padding-top: px;
   }
 
   .archives-decoration-top {
-    top: -4px;
+    top: -54px;
     left: 33%;
     transform: translateX(-50%);
     gap: 0px;

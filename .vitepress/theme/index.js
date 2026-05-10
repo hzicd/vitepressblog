@@ -20,6 +20,10 @@ import SimpleBanner from './components/SimpleBanner.vue'
 import TextSwitch from './components/TextSwitch.vue'
 import Sakura from './components/Sakura.vue'
 import FireworksBackground from './components/FireworksBackground.vue'
+import MbtiCard from './components/MbtiCard.vue'
+import ProfileCard from './components/ProfileCard.vue'
+import BounceCards from './components/BounceCards.vue'
+import Folder from './components/Folder.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -44,6 +48,10 @@ export default {
     app.component('TextSwitch', TextSwitch)
     app.component('Sakura', Sakura)
     app.component('FireworksBackground', FireworksBackground)
+    app.component('MbtiCard', MbtiCard)
+    app.component('ProfileCard', ProfileCard)
+    app.component('BounceCards', BounceCards)
+    app.component('Folder', Folder)
     app.component('LiteTree', LiteTree)
 
     // 添加全局密码保护脚本和 NProgress 配置
@@ -120,7 +128,7 @@ export default {
       //默认值为true，表示已启用，此参数可以忽略；
       //如果为false，则表示未启用
       //您可以使用“comment:true”序言在页面上单独启用它
-      true
+      false
     );
     
     const initZoom = () => {
