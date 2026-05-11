@@ -24,6 +24,7 @@ import MbtiCard from './components/MbtiCard.vue'
 import ProfileCard from './components/ProfileCard.vue'
 import BounceCards from './components/BounceCards.vue'
 import Folder from './components/Folder.vue'
+import PostListWithImage from './components/PostListWithImage.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -52,6 +53,7 @@ export default {
     app.component('ProfileCard', ProfileCard)
     app.component('BounceCards', BounceCards)
     app.component('Folder', Folder)
+    app.component('PostListWithImage', PostListWithImage)
     app.component('LiteTree', LiteTree)
 
     // 添加全局密码保护脚本和 NProgress 配置

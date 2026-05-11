@@ -63,15 +63,21 @@ with open(chars_file, 'w', encoding='utf-8') as f:
 print(f'  共 {len(chars)} 个唯一字符')
 
 # 5. 子集化字体
-print('==> 生成 WOFF2...')
-subprocess.run([
-    'pyftsubset', 'scripts/LXGWWenKai-Light.ttf',
-    f'--text-file={chars_file}',
-    '--output-file=docs/public/fonts/lxgw-wenkai-light.woff2',
-    '--flavor=woff2', '--layout-features=*',
-    '--no-hinting', '--desubroutinize'
-], check=True)
+fonts = [
+    ('scripts/LXGWWenKai-Light.ttf', 'docs/public/fonts/lxgw-wenkai-light.woff2', 'Light'),
+    ('scripts/LXGWWenKai-Medium.ttf', 'docs/public/fonts/lxgw-wenkai-medium.woff2', 'Medium'),
+]
+for ttf, woff2, label in fonts:
+    print(f'==> 生成 {label} WOFF2...')
+    subprocess.run([
+        'pyftsubset', ttf,
+        f'--text-file={chars_file}',
+        f'--output-file={woff2}',
+        '--flavor=woff2', '--layout-features=*',
+        '--no-hinting', '--desubroutinize'
+    ], check=True)
+    size = os.path.getsize(woff2)
+    print(f'  {label}: {size / 1024:.0f} KB')
 
 os.remove(chars_file)
-size = os.path.getsize('docs/public/fonts/lxgw-wenkai-light.woff2')
-print(f'==> 完成! {size / 1024:.0f} KB')
+print('==> 完成!')

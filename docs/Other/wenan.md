@@ -16,7 +16,8 @@ transparentNav: true
                                   '/img/img_bg/lbxx1.webp',
                                   '/img/img_bg/classroom.webp', 
                                   '/img/img_bg/laopo.webp',]"
-                                  :showScrollIndicator="false"  />
+                                  :showScrollIndicator="false"
+                                  :showBottomImage="false"  />
 </div>
 
 <style>

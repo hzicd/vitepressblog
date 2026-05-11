@@ -254,6 +254,7 @@ watch(() => props.autoPlay, (newVal) => {
   position: fixed;
   z-index: 100;
   min-height: auto;
+  padding: 0;
 }
 
 .text-switch-container.fullscreen {

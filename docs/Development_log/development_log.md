@@ -9,6 +9,11 @@ title: 开发日志归档
 
 const posts = [
   {
+  url: "/Development_log/log/2026-5-11",
+  title: "终极美化",
+  date: "2026-05-11"
+},
+  {
   url: "/Development_log/log/2026-5-3",
   title: "增加loading页",
   date: "2026-05-03"
