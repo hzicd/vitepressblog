@@ -1,0 +1,75 @@
+/* Paper Plane 自定义光标 */
+
+/* 默认箭头 */
+body,
+html {
+  cursor: url('/cursors/01.cur'), auto;
+}
+
+/* 链接/按钮 - 手指指针 */
+a,
+button,
+[role='button'],
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button,
+.VPSocialLink,
+.VPBacklink,
+.VPLink,
+.VPButton,
+.DocSearch-Button,
+.close,
+.VPSidebarItem .item,
+.VPSidebarItem .link,
+.back-to-top {
+  cursor: url('/cursors/15.cur'), pointer;
+}
+
+/* 文本输入 - I-beam */
+input[type='text'],
+input[type='search'],
+input[type='password'],
+input[type='email'],
+input[type='url'],
+input[type='number'],
+textarea,
+[contenteditable='true'],
+.DocSearch-Input {
+  cursor: url('/cursors/06.cur'), text;
+}
+
+/* 不可用状态 */
+[disabled],
+.disabled,
+.VPNavBarMenuLink[aria-disabled='true'] {
+  cursor: url('/cursors/08.cur'), not-allowed;
+}
+
+/* 帮助 */
+[title]:not(a):not(button):hover,
+abbr[title],
+.VPNavBarTitle {
+  cursor: url('/cursors/02.cur'), help;
+}
+
+/* 十字准星 */
+.crosshair-cursor {
+  cursor: url('/cursors/05.cur'), crosshair;
+}
+
+/* 移动 */
+.draggable,
+[movable] {
+  cursor: url('/cursors/13.cur'), move;
+}
+
+/* 水平调整大小 */
+.resize-horizontal,
+[resize='horizontal'] {
+  cursor: url('/cursors/10.cur'), ew-resize;
+}
+
+/* 垂直调整大小 */
+.resize-vertical,
+[resize='vertical'] {
+  cursor: url('/cursors/09.cur'), ns-resize;
+}

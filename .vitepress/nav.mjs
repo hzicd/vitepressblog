@@ -1,7 +1,8 @@
 export default [
     { text: '🏠 首页', link: '/index.md' },
     {text: '🖋️ 文案', link: '/Other/wenan.md'},
-    { text: '📝 Life Blog ⤤', link:'/Life_log/life_log.md' },     
+    { text: '🎧 Music', link:'/Other/Music.md' },  
+    { text: '📝 Life Blog ⤤', link:'/Life_log/life_log.md' }, 
     { text: '📌 其他', 
         items:[
             { text: '💬 留言', link:'/Ku/Cloud/cloud.md' },

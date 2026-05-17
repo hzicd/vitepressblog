@@ -8,6 +8,7 @@ import './blur.css'
 import './transparent.css'
 import './custom-block.css'
 import './vp-code-title.css'
+import './cursors.css'
 import confetti from './components/confetti.vue'
 import HomeUnderline from './components/HomeUnderline.vue'
 import MyLayout from './components/MyLayout.vue'
@@ -25,6 +26,7 @@ import ProfileCard from './components/ProfileCard.vue'
 import BounceCards from './components/BounceCards.vue'
 import Folder from './components/Folder.vue'
 import PostListWithImage from './components/PostListWithImage.vue'
+import MusicPlayer from './components/MusicPlayer.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -54,6 +56,7 @@ export default {
     app.component('BounceCards', BounceCards)
     app.component('Folder', Folder)
     app.component('PostListWithImage', PostListWithImage)
+    app.component('MusicPlayer', MusicPlayer)
     app.component('LiteTree', LiteTree)
 
     // 添加全局密码保护脚本和 NProgress 配置

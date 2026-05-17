@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute } from 'vitepress'
 import { nextTick, provide, ref, onMounted, onUnmounted } from 'vue'
 import BackButton from './BackButton.vue'
+import BackToTop from './BackToTop.vue'
 
 const { isDark, frontmatter } = useData()
 const route = useRoute()
@@ -81,6 +82,7 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
       </template>
     </DefaultTheme.Layout>
     <div class="reading-progress" :style="{ width: `${scrollProgress}%` }"></div>
+    <BackToTop />
   </div>
 </template>
 
