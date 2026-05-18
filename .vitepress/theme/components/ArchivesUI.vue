@@ -2,8 +2,8 @@
 <!-- 文章归档组件,按年份和月份展示文章列表,包含贡献图表和分页功能 -->
 <script setup lang="ts">
 import { withBase } from "vitepress";
-import { computed, ref, onMounted, nextTick, watch } from "vue";
-import ContributeChart from "./ContributeChart.vue";
+import { computed, ref, onMounted, nextTick, watch, defineAsyncComponent } from "vue";
+const ContributeChart = defineAsyncComponent(() => import("./ContributeChart.vue"));
 
 interface Post {
   url: string;
@@ -37,7 +37,7 @@ const timelineItemListInstance = ref<HTMLLIElement[]>([]);
 const currentPage = ref(0);
 
 const loadCurrentPage = () => {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
   if (saved !== null) {
     const savedIndex = parseInt(saved, 10);
     if (!isNaN(savedIndex) && savedIndex >= 0 && sortedYears.value.length > 0 && savedIndex < sortedYears.value.length) {
@@ -53,7 +53,7 @@ const loadCurrentPage = () => {
 };
 
 const saveCurrentPage = (page: number) => {
-  localStorage.setItem(STORAGE_KEY, page.toString());
+  if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, page.toString());
 };
 
 const allGroupedPosts = computed(() => {

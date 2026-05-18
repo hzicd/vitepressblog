@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 享受纯音
+title: music
 footer: false
 transparentNav: true
 ---

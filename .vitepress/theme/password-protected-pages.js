@@ -646,7 +646,9 @@ export const createPasswordGate = (targetPath, pageConfig) => {
       const accessInfo = {
         expires: Date.now() + (pageConfig.expire || 24 * 60 * 60 * 1000)
       }
-      localStorage.setItem(accessKey, JSON.stringify(accessInfo))
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(accessKey, JSON.stringify(accessInfo))
+      }
       
       // 清理动画和事件监听器
       if (overlay._cleanup) {

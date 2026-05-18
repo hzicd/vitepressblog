@@ -41,7 +41,7 @@ const sortedYears = computed(() =>
 const currentPage = ref(0);
 
 const loadCurrentPage = () => {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
   if (saved !== null) {
     const idx = parseInt(saved, 10);
     if (!isNaN(idx) && idx >= 0 && idx < sortedYears.value.length) {
@@ -87,7 +87,7 @@ const goToYear = (year: string) => {
   const idx = sortedYears.value.indexOf(year);
   if (idx !== -1 && idx !== currentPage.value) {
     currentPage.value = idx;
-    localStorage.setItem(STORAGE_KEY, idx.toString());
+    if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, idx.toString());
   }
 };
 </script>

@@ -1,4 +1,4 @@
-import { h, nextTick, provide } from 'vue'
+import { h, nextTick, provide, defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { LiteTree } from '@lite-tree/vue'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
@@ -9,21 +9,17 @@ import './transparent.css'
 import './custom-block.css'
 import './vp-code-title.css'
 import './cursors.css'
-import confetti from './components/confetti.vue'
 import HomeUnderline from './components/HomeUnderline.vue'
 import MyLayout from './components/MyLayout.vue'
 import ArchivesUI from './components/ArchivesUI.vue'
 import PostCard from './components/PostCard.vue'
-import ContributeChart from './components/ContributeChart.vue'
 import TagCard from './components/TagCard.vue'
 import CalendarCard from './components/CalendarCard.vue'
 import SimpleBanner from './components/SimpleBanner.vue'
-import TextSwitch from './components/TextSwitch.vue'
 import Sakura from './components/Sakura.vue'
 import FireworksBackground from './components/FireworksBackground.vue'
 import MbtiCard from './components/MbtiCard.vue'
 import ProfileCard from './components/ProfileCard.vue'
-import BounceCards from './components/BounceCards.vue'
 import Folder from './components/Folder.vue'
 import PostListWithImage from './components/PostListWithImage.vue'
 import MusicPlayer from './components/MusicPlayer.vue'
@@ -32,6 +28,12 @@ import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import { NProgress } from 'nprogress-v2/dist/index.js' // 进度条组件
 import 'nprogress-v2/dist/index.css' // 进度条样式
+
+// 重量级组件异步加载，减小首屏体积
+const confetti = defineAsyncComponent(() => import('./components/confetti.vue'))
+const ContributeChart = defineAsyncComponent(() => import('./components/ContributeChart.vue'))
+const TextSwitch = defineAsyncComponent(() => import('./components/TextSwitch.vue'))
+const BounceCards = defineAsyncComponent(() => import('./components/BounceCards.vue'))
 
 // 导入密码保护页面配置
 import { protectedPages, createPasswordGate } from './password-protected-pages.js'
@@ -84,7 +86,7 @@ export default {
           const accessKey = `protected_${currentPath.replace(/\//g, '_')}`
           
           // 检查是否有有效的访问权限
-          const accessInfo = localStorage.getItem(accessKey)
+          const accessInfo = typeof localStorage !== 'undefined' ? localStorage.getItem(accessKey) : null
           let hasAccess = false
           
           if (accessInfo) {

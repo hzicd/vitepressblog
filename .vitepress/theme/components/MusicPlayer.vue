@@ -929,18 +929,18 @@ onUnmounted(() => {
     position: fixed;
     z-index: 1003;
     width: 100vw;
-    top: 0;
+    top: var(--vp-nav-height, 56px);
     left: 0;
     background: #1a1a1a;
     border-radius: 0 0 16px 16px;
     padding: 15px 0;
     max-width: 100vw;
-    height: calc(100vh - 200px);
+    height: calc(100vh - var(--vp-nav-height, 56px) - 200px);
     transition: top 0.3s ease;
   }
 
   .aplayer-list.aplayer-list-hide {
-    top: -100%;
+    top: calc(var(--vp-nav-height, 56px) - 100vh);
   }
 
   .aplayer-list ol { padding: 0 16px; }

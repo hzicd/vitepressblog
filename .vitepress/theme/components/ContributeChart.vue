@@ -1,6 +1,21 @@
 <!-- 贡献图表组件,使用ECharts展示文章发布热力图 -->
 <script setup lang="ts">
-import * as echarts from "echarts";
+import * as echarts from "echarts/core";
+import { HeatmapChart } from "echarts/charts";
+import {
+  TooltipComponent,
+  VisualMapComponent,
+  CalendarComponent,
+} from "echarts/components";
+import { CanvasRenderer } from "echarts/renderers";
+
+echarts.use([
+  HeatmapChart,
+  TooltipComponent,
+  VisualMapComponent,
+  CalendarComponent,
+  CanvasRenderer,
+]);
 import { ref, watch, nextTick, computed, onMounted } from "vue";
 
 interface Post {
