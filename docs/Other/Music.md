@@ -1,11 +1,11 @@
 ---
 layout: page
-title: music
+title: Music
 footer: false
 transparentNav: true
 ---
 
-<MusicPlayer server="netease" id="19723756" type="playlist" />
+<MusicPlayer server="netease" id="3778678" type="playlist" />
 
 <!-- 
 类型	歌单名	ID

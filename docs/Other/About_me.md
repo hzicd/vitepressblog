@@ -26,7 +26,7 @@ transparentNav: true
     <ProfileCard
       avatarUrl="/img/img_bg/xxg55.webp"
       signature="一副扑克脸的空心人"
-      extraText="一直睡下去，直到世界毁灭"
+      extraText="永远改不掉丢三落四"
     />
     <MbtiCard type="INTP" name="逻辑学家" />
   </div>
