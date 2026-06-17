@@ -13,7 +13,7 @@ layout: doc
 - **UnionFS**（联合文件系统）  
 联合文件系统由多个层组成，每个层叫作一层 `layer`。可以对每一层文件系统设置三种权限，只读（readonly）、读写（readwrite）和写出（whiteout-able），但是 docker 镜像中每一层文件系统都是只读的。  
 
-`lowerdir层`：挂载的是镜像层，init里放的是一些hosts、hostname、resolv.conf文件，因为每个容器启动
+`lowerdir层`：挂载的是镜像层，里放的是一些hosts、hostname、resolv.conf文件，因为每个容器启动
         肯能指定的网络，还有主机名都不一样，所以这些文件会单独挂载，docker引擎启动时候会动态修改保证每个容器
         的主机名等信息不一样  
 

@@ -43,6 +43,13 @@ touch docker-compose.yml # 创建一个Compose文件
 touch Dockerfile-php # 创建一个Dockerfile文件，用于构建PHP镜像
 touch nginx.conf # 创建一个nginx配置文件，用于配置nginx服务器
 ```  
+- 目录结构
+<LiteTree>
+- lnmp-wps/
+    - docker-compose.yml
+    - Dockerfile-php
+    - nginx.conf
+   </LiteTree>
 
 - docker-compose.yml文件内容
 ```yml

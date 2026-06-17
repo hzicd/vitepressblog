@@ -9,6 +9,11 @@ title: 开发日志归档
 
 const posts = [
   {
+  url: "/Development_log/log/2026-6-17",
+  title: "更换域名和部署方式",
+  date: "2026-06-17"
+},
+  {
   url: "/Development_log/log/2026-5-18",
   title: "优化访问速度",
   date: "2026-05-18"
