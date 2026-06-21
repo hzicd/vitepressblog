@@ -51,12 +51,7 @@ export default defineConfig({
   themeConfig: {
      //Algolia搜索
     search: {
-      provider: 'algolia',
-      options: {
-        appId: 'SLUIVW12DM',
-        apiKey: '55552e4f2da233e39be7af5b4ef7734c',
-        indexName: 'doc',
-      },
+      provider: 'local',
     },
     appearance: 'light',
     sidebarMenuLabel: '菜单',
