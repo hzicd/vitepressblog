@@ -49,7 +49,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#ffffff' }]
   ],
   themeConfig: {
-     //Algolia搜索
+     //本地搜索
     search: {
       provider: 'local',
     },
