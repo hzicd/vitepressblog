@@ -53,8 +53,8 @@ export default defineConfig({
     search: {
       provider: 'algolia',
       options: {
-        appId: 'TBTPSLLLXG',
-        apiKey: '4f5c52cedf4e4aeccbe59ebcdccf8ad7',
+        appId: 'SLUIVW12DM',
+        apiKey: '55552e4f2da233e39be7af5b4ef7734c',
         indexName: 'doc',
       },
     },

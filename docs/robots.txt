@@ -1,0 +1,4 @@
+# Algolia-Crawler-Verif: 2C608F72F266DC06
+User-Agent: *
+Allow: /
+# ...
