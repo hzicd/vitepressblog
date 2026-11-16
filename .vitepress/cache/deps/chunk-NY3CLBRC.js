@@ -22,7 +22,7 @@ import {
   makeSeriesEncodeForAxisCoordSys,
   normalizeToArray,
   shouldOmitUnusedDimensions
-} from "./chunk-BOAEK3IX.js";
+} from "./chunk-A3GTJB4Y.js";
 import {
   PathProxy_default,
   Path_default,
@@ -919,4 +919,4 @@ export {
   setLabelLineStyle,
   getLabelLineStatesModels
 };
-//# sourceMappingURL=chunk-7I7KPZOE.js.map
+//# sourceMappingURL=chunk-NY3CLBRC.js.map

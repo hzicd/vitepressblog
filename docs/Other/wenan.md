@@ -15,7 +15,7 @@ transparentNav: true
                                   '/img/img_bg/bg_bkq.webp',
                                   '/img/img_bg/lbxx1.webp',
                                   '/img/img_bg/classroom.webp', 
-                                  '/img/img_bg/laopo.webp',]"
+                                  ]"
                                   :showScrollIndicator="false"
                                   :showBottomImage="false"  />
 </div>
@@ -39,7 +39,8 @@ transparentNav: true
     '其实人和树是一样的，越是向往高处的光明，他的根越要扎向黑暗的地底',
     '生命是一团欲望，欲望不能满足便痛苦，满足便无聊',
     '三五之夜，明月半墙，桂影斑驳，风影移动，珊珊可爱',
-    '种一棵树最好的时间是十年前，其次是现在'
+    '种一棵树最好的时间是十年前，其次是现在',
+    '有心栽花花不开，无心插柳柳成荫'
   ]"
   :interval="5000"
   :stagger="40"

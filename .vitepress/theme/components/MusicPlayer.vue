@@ -607,8 +607,12 @@ onUnmounted(() => {
   opacity: 0.6;
   margin-right: 8px;
   flex-shrink: 0;
-  width: 18px;
+  width: auto;
+  min-width: 28px;
+  padding: 0 4px;
   text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
 }
 
 .aplayer-list-title {

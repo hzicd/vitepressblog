@@ -82,7 +82,6 @@ import {
   normalizeSymbolOffset,
   normalizeSymbolSize,
   normalizeToArray,
-  parseFinder,
   parseGeoJSON,
   parsePercent,
   parsePositionSizeOption,
@@ -107,7 +106,7 @@ import {
   traverseElements,
   updateProps,
   warn
-} from "./chunk-BOAEK3IX.js";
+} from "./chunk-A3GTJB4Y.js";
 import {
   BoundingRect_default,
   CompoundPath_default,
@@ -459,11 +458,6 @@ var AXIS_TYPES = {
 
 // node_modules/echarts/lib/component/axis/axisBreakHelper.js
 var _impl = null;
-function registerAxisBreakHelperImpl(impl) {
-  if (!_impl) {
-    _impl = impl;
-  }
-}
 function getAxisBreakHelper() {
   return _impl;
 }
@@ -713,62 +707,6 @@ var Axis2D_default = Axis2D;
 
 // node_modules/echarts/lib/component/axis/axisAction.js
 var AXIS_BREAK_EXPAND_ACTION_TYPE = "expandAxisBreak";
-var AXIS_BREAK_COLLAPSE_ACTION_TYPE = "collapseAxisBreak";
-var AXIS_BREAK_TOGGLE_ACTION_TYPE = "toggleAxisBreak";
-var AXIS_BREAK_CHANGED_EVENT_TYPE = "axisbreakchanged";
-var expandAxisBreakActionInfo = {
-  type: AXIS_BREAK_EXPAND_ACTION_TYPE,
-  event: AXIS_BREAK_CHANGED_EVENT_TYPE,
-  update: "update",
-  refineEvent: refineAxisBreakChangeEvent
-};
-var collapseAxisBreakActionInfo = {
-  type: AXIS_BREAK_COLLAPSE_ACTION_TYPE,
-  event: AXIS_BREAK_CHANGED_EVENT_TYPE,
-  update: "update",
-  refineEvent: refineAxisBreakChangeEvent
-};
-var toggleAxisBreakActionInfo = {
-  type: AXIS_BREAK_TOGGLE_ACTION_TYPE,
-  event: AXIS_BREAK_CHANGED_EVENT_TYPE,
-  update: "update",
-  refineEvent: refineAxisBreakChangeEvent
-};
-function refineAxisBreakChangeEvent(actionResultBatch, payload, ecModel, api) {
-  var breaks = [];
-  each(actionResultBatch, function(actionResult) {
-    breaks = breaks.concat(actionResult.eventBreaks);
-  });
-  return {
-    eventContent: {
-      breaks
-    }
-  };
-}
-function registerAction2(registers) {
-  registers.registerAction(expandAxisBreakActionInfo, actionHandler);
-  registers.registerAction(collapseAxisBreakActionInfo, actionHandler);
-  registers.registerAction(toggleAxisBreakActionInfo, actionHandler);
-  function actionHandler(payload, ecModel) {
-    var eventBreaks = [];
-    var finderResult = parseFinder(ecModel, payload);
-    function dealUpdate(modelProp, indexProp) {
-      each(finderResult[modelProp], function(axisModel) {
-        var result = axisModel.updateAxisBreaks(payload);
-        each(result.breaks, function(item) {
-          var _a;
-          eventBreaks.push(defaults((_a = {}, _a[indexProp] = axisModel.componentIndex, _a), item));
-        });
-      });
-    }
-    dealUpdate("xAxisModels", "xAxisIndex");
-    dealUpdate("yAxisModels", "yAxisIndex");
-    dealUpdate("singleAxisModels", "singleAxisIndex");
-    return {
-      eventBreaks
-    };
-  }
-}
 
 // node_modules/echarts/lib/component/axis/AxisBuilder.js
 var PI = Math.PI;
@@ -2186,9 +2124,6 @@ function updateAxisExtentTransByGridRect(axis, gridXY, gridWH) {
   updateAxisTransform(axis, gridXY);
 }
 var legacyLayOutGridByContainLabel;
-function registerLegacyGridContainLabelImpl(impl) {
-  legacyLayOutGridByContainLabel = impl;
-}
 function layOutGridByOuterBounds(outerBoundsRect, outerBoundsContain, outerBoundsClamp, gridRect, axesMap, axisBuilderSharedCtx, layoutRef) {
   if (true) {
     assert(outerBoundsContain === "all" || outerBoundsContain === "axisLabel");
@@ -9562,17 +9497,10 @@ export {
   Symbol_default,
   SymbolDraw_default,
   isCoordinateSystemType,
-  registerAxisBreakHelperImpl,
   getAxisBreakHelper,
   axisModelCreator,
-  Axis2D_default,
-  AXIS_BREAK_EXPAND_ACTION_TYPE,
-  AXIS_BREAK_COLLAPSE_ACTION_TYPE,
-  AXIS_BREAK_TOGGLE_ACTION_TYPE,
-  registerAction2 as registerAction,
   AxisBuilder_default,
   layout,
-  registerLegacyGridContainLabelImpl,
   collect,
   getAxisInfo,
   makeKey,
@@ -9613,4 +9541,4 @@ export {
   stopPreviousKeyframeAnimationAndRestore,
   applyKeyframeAnimation
 };
-//# sourceMappingURL=chunk-NWDA6OZF.js.map
+//# sourceMappingURL=chunk-QX5CCPCA.js.map
