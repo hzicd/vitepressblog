@@ -69,8 +69,8 @@ export default defineConfig({
       next: '下一页'
     },
     footer: {
-      message: '到底了~',
-      copyright: 'Copyright ©2025 - 2026 备案号：<a href="https://beian.miit.gov.cn/" target="_blank">豫ICP备2025131207号</a>',
+      message: '到底咯~',
+      copyright: 'Copyright ©2025 - 2026 华子的博客. All Rights Reserved.',
     },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/hzicd' },
