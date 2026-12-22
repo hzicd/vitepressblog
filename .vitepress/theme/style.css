@@ -879,3 +879,25 @@ html, body {
 .VPDoc .container:has(.tk-tag-card) > .content > .vp-doc > div > div:has(.tk-tag-card) > .tk-tag-card {
   margin-top: 0 !important;
 }
+
+/**
+ * Markdown 属性语法工具类（配合 markdown-it-attrs 使用）
+ * 用法：## 标题 {.center}  /  ![](图片) {.center-img}
+ * -------------------------------------------------------------------------- */
+
+/* 标题居中 */
+.vp-doc .center {
+  text-align: center;
+}
+
+/* 图片居中（必须 display:block 才能 margin:auto 生效） */
+.vp-doc .center-img {
+  display: block;
+  margin: 1rem auto;
+}
+
+/* 图片居右 */
+.vp-doc .right-img {
+  display: block;
+  margin: 1rem 0 1rem auto;
+}

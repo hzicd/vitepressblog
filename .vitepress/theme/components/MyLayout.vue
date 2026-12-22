@@ -47,28 +47,39 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
     return
   }
 
-  const clipPath = [
-    `circle(0px at ${x}px ${y}px)`,
-    `circle(${Math.hypot(
-      Math.max(x, innerWidth - x),
-      Math.max(y, innerHeight - y)
-    )}px at ${x}px ${y}px)`
-  ]
+  const endRadius = Math.hypot(
+    Math.max(x, innerWidth - x),
+    Math.max(y, innerHeight - y)
+  )
 
-  await document.startViewTransition(async () => {
+  document.documentElement.style.setProperty('--v-x', `${x}px`)
+  document.documentElement.style.setProperty('--v-y', `${y}px`)
+
+  const transition = document.startViewTransition(async () => {
     isDark.value = !isDark.value
     await nextTick()
-  }).ready
+  })
 
-  const animateClip = isDark.value ? [...clipPath].reverse() : clipPath
+  await transition.ready
+
+  const clipPath = isDark.value
+    ? [
+        `circle(${endRadius}px at ${x}px ${y}px)`,
+        `circle(0px at ${x}px ${y}px)`
+      ]
+    : [
+        `circle(0px at ${x}px ${y}px)`,
+        `circle(${endRadius}px at ${x}px ${y}px)`
+      ]
 
   document.documentElement.animate(
-    { clipPath: animateClip },
+    { clipPath },
     {
       duration: 300,
       easing: 'ease-in',
-      fill: 'forwards',
-      pseudoElement: `::view-transition-${isDark.value ? 'old' : 'new'}(root)`
+      pseudoElement: isDark.value
+        ? '::view-transition-old(root)'
+        : '::view-transition-new(root)'
     }
   )
 })
@@ -110,14 +121,19 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
   mix-blend-mode: normal;
 }
 
-::view-transition-old(root),
-.dark::view-transition-new(root) {
+::view-transition-old(root) {
   z-index: 1;
 }
+::view-transition-new(root) {
+  z-index: 9999;
+}
 
-::view-transition-new(root),
 .dark::view-transition-old(root) {
   z-index: 9999;
+  clip-path: circle(0px at var(--v-x, 50%) var(--v-y, 50%));
+}
+.dark::view-transition-new(root) {
+  z-index: 1;
 }
 
 /* 恢复原始开关按钮 */

@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import nav from './nav.mjs'
 import sidebar from './sidebar.mjs'
 import vitepressProtectPlugin from "vitepress-protect-plugin"
+import markdownItAttrs from 'markdown-it-attrs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,6 +40,14 @@ export default defineConfig({
       lazyLoading: true,
     },
     lineNumbers: true,
+    config: (md) => {
+      // 支持 ## 标题 {.center} / ![](图片) {.center-img} 这种属性写法
+      md.use(markdownItAttrs, {
+        leftDelimiter: '{',
+        rightDelimiter: '}',
+        allowedAttributes: [], // 空数组 = 允许所有属性
+      })
+    },
   },
 
   srcDir: "docs",

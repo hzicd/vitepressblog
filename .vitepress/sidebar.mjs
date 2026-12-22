@@ -141,48 +141,6 @@ export default {
             ]
         }
     ],
-    '/Ku/qianduan/': [
-        {
-            text: '基础',
-            collapsible: true,
-            collapsed: false,
-            items: [
-                { text: 'HTML 简介与发展历史', link: '/Ku/qianduan/basic/intro.md' },
-                { text: '常用结构标签', link: '/Ku/qianduan/basic/structure.md' },
-                { text: '文本标签', link: '/Ku/qianduan/basic/text.md' },
-                { text: '列表标签', link: '/Ku/qianduan/basic/list.md' },
-                { text: '链接与图片', link: '/Ku/qianduan/basic/link-image.md' },
-                { text: '表格', link: '/Ku/qianduan/basic/table.md' },
-                { text: '表单', link: '/Ku/qianduan/basic/form.md' },
-                { text: '注释与转义字符', link: '/Ku/qianduan/basic/comment-escape.md' }
-            ]
-        },
-        {
-            text: '进阶',
-            collapsible: true,
-            collapsed: true,
-            items: [
-                { text: '语义化标签', link: '/Ku/qianduan/advanced/semantic.md' },
-                { text: '多媒体标签', link: '/Ku/qianduan/advanced/media.md' },
-                { text: 'HTML5 新特性', link: '/Ku/qianduan/advanced/html5.md' },
-                { text: '表单高级用法', link: '/Ku/qianduan/advanced/form-advanced.md' },
-                { text: '本地存储', link: '/Ku/qianduan/advanced/storage.md' },
-                { text: 'SEO 基础', link: '/Ku/qianduan/advanced/seo.md' }
-            ]
-        },
-        {
-            text: '实战',
-            collapsible: true,
-            collapsed: true,
-            items: [
-                { text: '静态页面项目实战', link: '/Ku/qianduan/practice/static-project.md' },
-                { text: '响应式布局', link: '/Ku/qianduan/practice/responsive.md' },
-                { text: '表单与交互实战', link: '/Ku/qianduan/practice/form-project.md' },
-                { text: '常见页面模板', link: '/Ku/qianduan/practice/template.md' },
-                { text: '性能优化实践', link: '/Ku/qianduan/practice/optimize.md' }
-            ]
-        }
-    ],
     '/Other/markdown/': [
         {
             text: '基础',
@@ -204,22 +162,20 @@ export default {
             ]
         },     
     ],
-    '/Smoking/': [
+    '/Other/Fo/': [
         {
-            text: '文案',
+            text: '佛学',
             collapsible: true,
             collapsed: false,
             items: [
-                { text: '文案', link: '/Smoking/emo/index.md' }
+                { text: '前言', link: '/Other/Fo/Preface.md' },
+                { text: '菩萨像', link: '/Other/Fo/pusa.md' },
             ]
         },
-        {
-           
-            items: [
-                { text: '日志', link: '/Smoking/life_log/index.md' }
-            ]
-        }
-    ]
+        
+    ],
+
+    
 }
 
 

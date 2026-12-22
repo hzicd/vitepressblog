@@ -1,4 +1,4 @@
-import "./chunk-L6OFPWCY.js";
+import "./chunk-JVWSFFO4.js";
 
 // node_modules/canvas-confetti/dist/confetti.module.mjs
 var module = {};

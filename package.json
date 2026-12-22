@@ -3,6 +3,7 @@
     "@types/dom-view-transitions": "^1.0.6",
     "canvas-confetti": "^1.9.3",
     "echarts": "^6.0.0",
+    "markdown-it-attrs": "^5.0.1",
     "vitepress": "^1.6.3"
   },
   "engines": {

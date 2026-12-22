@@ -1,4 +1,4 @@
-import "./chunk-L6OFPWCY.js";
+import "./chunk-JVWSFFO4.js";
 
 // node_modules/medium-zoom/dist/medium-zoom.esm.js
 var _extends = Object.assign || function(target) {

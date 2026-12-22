@@ -121,10 +121,10 @@ export default {
     
     // giscus配置
     giscusTalk({
-      repo: 'hzicd/vitepress_songg', //仓库
-      repoId: 'R_kgDOQBVESQ', //仓库ID
+      repo: 'hzicd/vitepressblog', //仓库
+      repoId: 'R_kgDOS5Tb4Q', //仓库ID
       category: 'General', // 讨论分类
-      categoryId: 'DIC_kwDOQBVESc4C0-fh', //讨论分类ID
+      categoryId: 'DIC_kwDOS5Tb4c4DLUGK', //讨论分类ID
       mapping: 'pathname',
       inputPosition: 'bottom',
       lang: 'zh-CN',

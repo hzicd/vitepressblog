@@ -45,6 +45,11 @@ const audioRef = ref(null)
 const lrcContainer = ref(null)
 const activeLrcIndex = ref(0)
 
+// 进度条拖拽状态
+const isDragging = ref(false)
+const draggingTime = ref(0)
+const barWrapRef = ref(null)
+
 const currentSong = computed(() => songList.value[currentIndex.value] || { name: '', artist: '', cover: '', lrc: [] })
 
 // 歌词数据
@@ -84,13 +89,21 @@ function setVolume(e) {
   }
 }
 
+// 滚轮调音量：上滚 +5%，下滚 -5%
+const VOLUME_STEP = 0.05
+function onVolumeWheel(e) {
+  const delta = e.deltaY < 0 ? VOLUME_STEP : -VOLUME_STEP
+  volume.value = Math.min(1, Math.max(0, volume.value + delta))
+}
+
 watch(volume, (v) => {
   if (audioRef.value) audioRef.value.volume = v
 })
 
 const progress = computed(() => {
   if (!duration.value) return 0
-  return (currentTime.value / duration.value) * 100
+  const t = isDragging.value ? draggingTime.value : currentTime.value
+  return (t / duration.value) * 100
 })
 
 // ========== LRC 解析 ==========
@@ -213,11 +226,34 @@ function skipForward() {
   playIndex(getNextIndex())
 }
 
-function seekTo(e) {
-  if (!duration.value) return
-  const rect = e.target.closest('.aplayer-bar-wrap').getBoundingClientRect()
-  const ratio = (e.clientX - rect.left) / rect.width
-  const t = ratio * duration.value
+// ========== 进度条拖拽（Pointer Events 统一鼠标/触摸） ==========
+function computeSeekTime(clientX) {
+  const el = barWrapRef.value
+  if (!el) return 0
+  const rect = el.getBoundingClientRect()
+  const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))
+  return ratio * (duration.value || 0)
+}
+
+function onBarPointerDown(e) {
+  if (!duration.value || !isFinite(duration.value)) return  // metadata 未就绪
+  e.preventDefault()
+  isDragging.value = true
+  draggingTime.value = computeSeekTime(e.clientX)
+  // 捕获指针：即使拖出控件也不中断
+  barWrapRef.value?.setPointerCapture?.(e.pointerId)
+}
+
+function onBarPointerMove(e) {
+  if (!isDragging.value) return
+  draggingTime.value = computeSeekTime(e.clientX)
+}
+
+function onBarPointerUp(e) {
+  if (!isDragging.value) return
+  isDragging.value = false
+  barWrapRef.value?.releasePointerCapture?.(e.pointerId)
+  const t = computeSeekTime(e.clientX)
   if (audioRef.value && hasAudio.value) {
     audioRef.value.currentTime = t
   }
@@ -226,6 +262,7 @@ function seekTo(e) {
 
 function onTimeUpdate() {
   if (!audioRef.value) return
+  if (isDragging.value) return  // 拖拽中不覆盖 UI，避免回弹
   currentTime.value = audioRef.value.currentTime
   updateActiveLrc()
 }
@@ -287,13 +324,34 @@ watch(currentIndex, () => {
   if (lrcContainer.value) lrcContainer.value.scrollTop = 0
 })
 
+// ========== 键盘控制 ==========
+function onKeydown(e) {
+  // 输入框聚焦时不劫持（例如导航栏搜索框）
+  const t = e.target
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+  if (e.repeat) return  // 长按不连续触发
+
+  if (e.code === 'Space') {
+    e.preventDefault()  // 阻止页面滚动 + 阻止聚焦按钮的原生重复 click
+    togglePlay()
+  } else if (e.code === 'ArrowLeft') {
+    e.preventDefault()
+    skipBack()
+  } else if (e.code === 'ArrowRight') {
+    e.preventDefault()
+    skipForward()
+  }
+}
+
 onMounted(async () => {
   document.body.classList.add('music-page')
+  window.addEventListener('keydown', onKeydown)
   await fetchPlaylist()
 })
 
 onUnmounted(() => {
   document.body.classList.remove('music-page')
+  window.removeEventListener('keydown', onKeydown)
 })
 </script>
 
@@ -371,16 +429,24 @@ onUnmounted(() => {
               <!-- 移动端播放模式 -->
               <button class="aplayer-icon aplayer-icon-mmode" @click.stop="togglePlayMode" :title="playModeTitle">
                 <svg v-if="playMode === 'sequential'" viewBox="0 0 24 24"><path d="M2 5.5L5 8l-3 3v-1.5h16v-3H2zM22 18.5L19 16l3-3v1.5H6v3h16z"/></svg>
-                <svg v-else-if="playMode === 'single'" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                <svg v-else-if="playMode === 'single'" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>
                 <svg v-else viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
               </button>
               <!-- 移动端音量 -->
-              <button class="aplayer-icon aplayer-icon-mvolume" @click.stop="volume = volume > 0 ? 0 : 0.8" :title="`音量 ${Math.round(volume * 100)}%`">
+              <button class="aplayer-icon aplayer-icon-mvolume" @click.stop="volume = volume > 0 ? 0 : 0.8" @wheel.prevent="onVolumeWheel" :title="`音量 ${Math.round(volume * 100)}%`">
                 <svg v-if="volume > 0" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                 <svg v-else viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
               </button>
             </div>
-            <div class="aplayer-bar-wrap" @click="seekTo">
+            <div
+              ref="barWrapRef"
+              class="aplayer-bar-wrap"
+              :class="{ dragging: isDragging }"
+              @pointerdown="onBarPointerDown"
+              @pointermove="onBarPointerMove"
+              @pointerup="onBarPointerUp"
+              @pointercancel="onBarPointerUp"
+            >
               <div class="aplayer-bar">
                 <div class="aplayer-loaded"></div>
                 <div class="aplayer-played" :style="{ width: `${progress}%` }">
@@ -390,16 +456,16 @@ onUnmounted(() => {
             </div>
             <div class="aplayer-time aplayer-time-right">
               <span class="aplayer-time-inner">
-                <span class="aplayer-ptime">{{ formatTime(currentTime) }}</span>
+                <span class="aplayer-ptime">{{ formatTime(isDragging ? draggingTime : currentTime) }}</span>
                 &nbsp;/&nbsp;
                 <span class="aplayer-dtime">{{ formatTime(duration) }}</span>
               </span>
               <button class="aplayer-icon aplayer-icon-mode" @click.stop="togglePlayMode" :title="playModeTitle">
                 <svg v-if="playMode === 'sequential'" viewBox="0 0 24 24"><path d="M2 5.5L5 8l-3 3v-1.5h16v-3H2zM22 18.5L19 16l3-3v1.5H6v3h16z"/></svg>
-                <svg v-else-if="playMode === 'single'" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                <svg v-else-if="playMode === 'single'" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>
                 <svg v-else viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
               </button>
-              <div class="aplayer-volume-wrap" @mouseenter="showVolumeSlider = true" @mouseleave="showVolumeSlider = false">
+              <div class="aplayer-volume-wrap" @mouseenter="showVolumeSlider = true" @mouseleave="showVolumeSlider = false" @wheel.prevent="onVolumeWheel">
                 <button class="aplayer-icon aplayer-icon-volume" :title="`音量 ${Math.round(volume * 100)}%`">
                   <svg v-if="volume > 0" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                   <svg v-else viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
@@ -737,6 +803,11 @@ onUnmounted(() => {
   cursor: pointer;
   padding: 8px 0;
   margin: 0;
+  touch-action: none; /* 拖拽时禁用浏览器默认滚动手势，避免冲突 */
+}
+
+.aplayer-bar-wrap.dragging {
+  cursor: grabbing;
 }
 
 .aplayer-bar {
