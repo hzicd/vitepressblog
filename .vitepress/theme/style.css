@@ -321,6 +321,17 @@ html, body {
   transform: scale(0.95);
 }
 
+/* 修复：移动端菜单打开时，触摸滑动会滚动穿透到背景页面
+   默认主题只锁了 body，但页面滚动实际发生在 html 上 */
+html:has(.VPNavBar.screen-open) {
+  overflow: hidden;
+}
+
+/* 阻止菜单抽屉自身的滚动链传导到背景页面 */
+.VPNavScreen {
+  overscroll-behavior: contain;
+}
+
 /* YouTube 链接样式 */
 .vp-doc a[href^="https://www.youtube.com/"]:before {
     content: '';
