@@ -23,6 +23,7 @@ import ProfileCard from './components/ProfileCard.vue'
 import Folder from './components/Folder.vue'
 import PostListWithImage from './components/PostListWithImage.vue'
 import MusicPlayer from './components/MusicPlayer.vue'
+import StarTrailBackground from './components/StarTrailBackground.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -59,6 +60,7 @@ export default {
     app.component('Folder', Folder)
     app.component('PostListWithImage', PostListWithImage)
     app.component('MusicPlayer', MusicPlayer)
+    app.component('StarTrailBackground', StarTrailBackground)
     app.component('LiteTree', LiteTree)
 
     // 添加全局密码保护脚本和 NProgress 配置

@@ -164,7 +164,7 @@ export default {
     ],
     '/Other/Fo/': [
         {
-            text: '佛学',
+            text: '佛',
             collapsible: true,
             collapsed: false,
             items: [

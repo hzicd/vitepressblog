@@ -13,7 +13,7 @@ const defaults = {
   gravity: 0,
   decay: 0.94,
   startVelocity: 30,
-  colors: ['#FFE400', '#FFBD00', '#E89400', '#FFCA6C', '#FDFFB8']
+  colors: ['#FF0000', '#FF7F00', '#FFE400', '#00FF00', '#00BFFF', '#8B00FF', '#FF00FF']
 }
 
 let timers = []
