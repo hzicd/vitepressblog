@@ -1,9 +1,9 @@
 ---
 layout: doc
-aside: left
+aside: false
 comment: true
 
 ---
 <StarTrailBackground />
 <confetti />
-# 留言吧
+
