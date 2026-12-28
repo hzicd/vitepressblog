@@ -1,6 +1,6 @@
 ---
 layout: doc
-title: 佛学
+title: 前言
 
 ---
 # 前言  

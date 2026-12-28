@@ -162,14 +162,38 @@ export default {
             ]
         },     
     ],
-    '/Other/Fo/': [
+    '/Other/mysticism/': [
         {
             text: '佛',
             collapsible: true,
             collapsed: false,
             items: [
-                { text: '前言', link: '/Other/Fo/Preface.md' },
-                { text: '菩萨像', link: '/Other/Fo/pusa.md' },
+                { text: '前言', link: '/Other/mysticism/fo/Preface.md' },
+                { text: '菩萨像', link: '/Other/mysticism/fo/pusa.md' },
+            ]
+        },
+        {
+            text: '濒死体验',
+            collapsible: true,
+            collapsed: true,
+            items: [
+
+            ]
+        },
+        {
+            text: '特异功能',
+            collapsible: true,
+            collapsed: true,
+            items: [
+              
+            ]
+        },
+        {
+            text: 'UFO',
+            collapsible: true,
+            collapsed: true,
+            items: [
+       
             ]
         },
         

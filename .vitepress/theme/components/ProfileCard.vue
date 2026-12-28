@@ -9,13 +9,16 @@
         <p class="signature">{{ signature }}</p>
       </div>
       <div class="social-section">
-        <a v-for="social in socials" :key="social.name" :href="social.url" :target="social.external ? '_blank' : '_self'" :title="social.name" class="social-icon" @mouseenter="social.qrcode && showQrcode(social.name)" @mouseleave="hideQrcode" @click.prevent @dblclick="navigateTo(social)">
+        <a v-for="social in socials" :key="social.name" :href="social.url" :target="social.external ? '_blank' : '_self'" :title="social.action === 'copy' ? '单击复制邮箱' : social.name" class="social-icon" @mouseenter="social.qrcode && showQrcode(social.name)" @mouseleave="hideQrcode" @click.prevent="handleClick(social)" @dblclick="navigateTo(social)">
           <component :is="social.icon" />
           <div v-if="activeQrcode === social.name && social.qrcode" class="qrcode-popup">
             <img :src="social.qrcode" :alt="social.name + '二维码'" class="qrcode-image">
           </div>
         </a>
       </div>
+      <transition name="toast-fade">
+        <div v-if="toastVisible" class="copy-toast">{{ toastText }}</div>
+      </transition>
       <div class="extra-text-section">
         <p class="extra-text">{{ extraText }}</p>
       </div>
@@ -24,9 +27,12 @@
 </template>
 
 <script setup>
-import { h, ref } from 'vue'
+import { h, ref, onUnmounted } from 'vue'
 
 const activeQrcode = ref(null)
+const toastVisible = ref(false)
+const toastText = ref('')
+let toastTimer = null
 
 const showQrcode = (name) => {
   activeQrcode.value = name
@@ -36,7 +42,51 @@ const hideQrcode = () => {
   activeQrcode.value = null
 }
 
+const showToast = (text) => {
+  toastText.value = text
+  toastVisible.value = true
+  if (toastTimer) clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => {
+    toastVisible.value = false
+  }, 2000)
+}
+
+onUnmounted(() => {
+  if (toastTimer) clearTimeout(toastTimer)
+})
+
+const copyToClipboard = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch (e) {
+    // 非安全上下文（http 环境）降级方案
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.style.position = 'fixed'
+    textarea.style.opacity = '0'
+    document.body.appendChild(textarea)
+    textarea.select()
+    let ok = false
+    try {
+      ok = document.execCommand('copy')
+    } catch (e2) {
+      ok = false
+    }
+    document.body.removeChild(textarea)
+    return ok
+  }
+}
+
+const handleClick = async (social) => {
+  if (social.action === 'copy' && social.copyText) {
+    const ok = await copyToClipboard(social.copyText)
+    showToast(ok ? `已复制邮箱：${social.copyText}` : '复制失败，请长按手动复制')
+  }
+}
+
 const navigateTo = (social) => {
+  if (social.action === 'copy') return
   if (social.external) {
     window.open(social.url, '_blank')
   } else {
@@ -93,9 +143,11 @@ defineProps({
       },
       {
         name: '邮箱',
-        url: 'https://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=52572612@qq.com',
+        url: 'https://mail.qq.com/cgi-bin/qm_mailme&email=52572612@qq.com',
         qrcode: '',
         external: false,
+        action: 'copy',
+        copyText: '52572612@qq.com',
         icon: () => h('svg', { viewBox: '0 0 24 24', width: 28, height: 28, fill: 'currentColor' }, [
           h('path', { d: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' })
         ])
@@ -219,5 +271,32 @@ defineProps({
   margin: 0;
   line-height: 1.5;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.copy-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.toast-fade-enter-active,
+.toast-fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-fade-enter-from,
+.toast-fade-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
 }
 </style>

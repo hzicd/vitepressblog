@@ -9,6 +9,7 @@ import './transparent.css'
 import './custom-block.css'
 import './vp-code-title.css'
 import './cursors.css'
+import './sidebarIcon.css'
 import HomeUnderline from './components/HomeUnderline.vue'
 import MyLayout from './components/MyLayout.vue'
 import ArchivesUI from './components/ArchivesUI.vue'
@@ -82,9 +83,14 @@ export default {
           currentPath = currentPath.slice(0, -5)
         }
         
-        // 检查页面是否需要密码保护
-        if (protectedPages[currentPath]) {
-          const pageConfig = protectedPages[currentPath]
+        // 检查页面是否需要密码保护（支持 {*}: 前缀通配，匹配目录下所有页面）
+        const matchedKey = Object.keys(protectedPages).find(key =>
+          key.endsWith('{*}')
+            ? currentPath.startsWith(key.slice(0, -3))
+            : key === currentPath
+        )
+        if (matchedKey) {
+          const pageConfig = protectedPages[matchedKey]
           const accessKey = `protected_${currentPath.replace(/\//g, '_')}`
           
           // 检查是否有有效的访问权限

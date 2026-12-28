@@ -16,22 +16,28 @@ transparentNav: true
                                 '/img/img_bg/bg_gou.webp',
                                 '/img/img_bg/bg_start.webp',
                                 '/img/img_bg/bg_lanping.webp',
-                                '/img/img_bg/bg_term.webp',                             ]"
+                                '/img/img_bg/bg_term.webp',
+                                '/img/img_bg/bg_mao2.webp',
+                                '/img/img_bg/bg_hmbb.webp', 
+                                '/img/img_bg/bg_xen.webp',
+                                '/img/img_bg/bg_tianqi.webp'
+                                                             ]"
                                 :showScrollIndicator="false"
-                                :showBottomImage="false"
-                                contentPosition="flex"
-                                contentTop="50%"  >
+                                 >
   
   <div class="profile-section">
     <ProfileCard
       avatarUrl="/img/img_bg/xxg55.webp"
-      signature="一副扑克脸的空心人"
+      signature="挂着一副扑克脸的空心人"
       extraText="永远改不掉丢三落四"
     />
-    <MbtiCard type="INTP" name="逻辑学家" />
   </div>
 
-  <div class="right-section">
+  <div class="bottom-row">
+    <div class="mbti-anim">
+      <MbtiCard type="INTP" name="逻辑学家" />
+    </div>
+    <div class="bounce-anim">
     <BounceCards
       :images="[
        '/img/img_life/life2.webp',
@@ -54,29 +60,44 @@ transparentNav: true
       ]"
       :enable-hover="true"
     />
-      <Folder :items="['/img/img_lqbz/lihongchou.webp', '/img/img_lqbz/flyf.webp', '/img/img_lqbz/yuhua.webp']" :size="2" color="#fff8dc" />
+    </div>
   </div>
 
 </SimpleBanner>
 
 
 <style>
+.banner-content--center {
+  flex-direction: column !important;
+}
+
 .profile-section {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0px;
   margin-top: 80px;
-  animation: slideInLeft 1s ease-out forwards;
+  animation: slideInTop 1s ease-out forwards;
   opacity: 0;
 }
 
-.right-section {
+.bottom-row {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 180px;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  gap: 60px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.mbti-anim {
+  animation: slideInLeft 1s ease-out forwards;
+  opacity: 0;
+  animation-delay: 0.3s;
+}
+
+.bounce-anim {
   animation: slideInRight 1s ease-out forwards;
   opacity: 0;
   animation-delay: 0.3s;
@@ -101,6 +122,17 @@ transparentNav: true
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes slideInTop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -130,7 +162,7 @@ transparentNav: true
     overflow: visible !important;
   }
 
-  .banner-content--flex {
+  .banner-content--center {
     position: relative !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
@@ -138,20 +170,29 @@ transparentNav: true
     top: auto !important;
     left: auto !important;
     transform: none !important;
-    padding: 140px 16px 40px 16px;
+    padding: 350px 16px 40px 16px !important;
     gap: 50px;
   }
 
   .profile-section {
-    margin-top: 350px;
+    margin-top: 0;
     width: 100%;
-    animation: slideInTop 0.8s ease-out forwards;
+    animation-duration: 0.8s;
   }
 
-  .right-section {
-    gap: 80px;
-    margin-bottom: 40px;
+  .bottom-row {
+    flex-direction: column;
+    gap: 50px;
     width: 100%;
+    margin-top: 0;
+  }
+
+  .mbti-anim {
+    animation: slideInBottom 0.8s ease-out forwards;
+    animation-delay: 0.3s;
+  }
+
+  .bounce-anim {
     animation: slideInBottom 0.8s ease-out forwards;
     animation-delay: 0.3s;
   }
@@ -168,17 +209,6 @@ transparentNav: true
     border-radius: 18px !important;
   }
 
-  @keyframes slideInTop {
-    from {
-      opacity: 0;
-      transform: translateY(-40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   @keyframes slideInBottom {
     from {
       opacity: 0;
@@ -191,3 +221,122 @@ transparentNav: true
   }
 }
 </style>
+
+<PostListWithImage :posts="posts" title="一些碎碎念" />
+
+<script setup>
+const posts = [
+  {
+    url: "/Life_log/life_list/zt1",
+    title: "国男和国女",
+    image: "/img/img_life/gngn.webp",
+    date: "2026-05-11",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2026-2-3",
+    title: "备份的重要性",
+    image: "/img/img_life/wenjianjia.webp",
+    date: "2026-02-03",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2026-1-31",
+    title: "寂思",
+    image: "/img/img_life/mind.webp",
+    date: "2026-01-31",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2026-1-29",
+    title: "活着",
+    image: "/img/img_life/hospital.webp",
+    date: "2026-01-29",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-12-2",
+    title: "谈玩腾讯手游",
+    date: "2025-12-02",
+    image: "/img/img_lqbz/wwqy1.webp",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-11-14",
+    title: "时间会奖励那些爱记录的人",
+    image: "/img/img_lqbz/jiluba.webp",
+    date: "2025-11-14",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-10-12",
+    title: "糟糕的一天",
+    image: "/img/img_life/zg1.webp",
+    date: "2025-10-12",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-8-22",
+    title: "刷抖音有感人生的不同",
+    image: "/img/img_life/mind.webp",
+    date: "2025-08-22",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-8-7",
+    title: "糟糕烦心事",
+    image: "/img/img_life/jianying.webp",
+    date: "2025-08-07",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-8-1",
+    title: "暑假工离职",
+    image: "/img/img_life/niuma1.webp",
+    date: "2025-08-01",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-7-20",
+    title: "计划赶不上变化",
+    image: "/img/img_life/mind.webp",
+    date: "2025-07-20",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-7-19",
+    title: "初当牛马有感",
+    image: "/img/img_life/niuma.webp",
+    date: "2025-07-19",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-7-15",
+    title: "梦",
+    date: "2025-07-15",
+    image: "/img/img_life/cunmeng.webp",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-7-13",
+    title: "看up主数字游牧人的后感",
+    image: "/img/img_life/mind.webp",
+    date: "2025-07-13",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-6-15",
+    title: "云端代码托管的捣鼓",
+    image: "/img/img_lqbz/cicd3.webp",
+    date: "2025-06-15",
+    frontmatter: { titleTag: "🔒" }
+  },
+  {
+    url: "/Life_log/life_list/2025-6-11",
+    title: "心累",
+    image: "/img/img_lqbz/sk.webp",
+    date: "2025-06-11",
+    frontmatter: { titleTag: "🔒" }
+  }
+]
+</script>
