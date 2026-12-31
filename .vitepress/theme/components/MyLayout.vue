@@ -6,6 +6,8 @@ import { useData, useRoute } from 'vitepress'
 import { nextTick, provide, ref, onMounted, onUnmounted } from 'vue'
 import BackButton from './BackButton.vue'
 import BackToTop from './BackToTop.vue'
+import AskAIButton from './AskAIButton.vue'
+import AskAIChat from './AskAIChat.vue'
 
 const { isDark, frontmatter } = useData()
 const route = useRoute()
@@ -94,6 +96,13 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
     </DefaultTheme.Layout>
     <div class="reading-progress" :style="{ width: `${scrollProgress}%` }"></div>
     <BackToTop />
+    <!-- Ask AI 按钮注入到搜索按钮旁（官网同款位置：.VPNavBarSearch 容器内） -->
+    <ClientOnly>
+      <Teleport to=".VPNavBar .VPNavBarSearch">
+        <AskAIButton />
+      </Teleport>
+    </ClientOnly>
+    <AskAIChat />
   </div>
 </template>
 
@@ -140,15 +149,6 @@ provide('toggle-appearance', async ({ clientX: x, clientY: y }) => {
 /* .VPSwitchAppearance {
   width: 22px !important;
 } */
-
-.VPSwitchAppearance .check {
-  transform: none !important;
-}
-
-/* 修正因视图过渡导致的按钮图标偏移 */
-.VPSwitchAppearance .check .icon {
-  top: -2px;
-}
 
 /* 导航栏底部线条控制 */
 .layout-container:not(.has-scrolled) .VPNavBar {

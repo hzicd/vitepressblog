@@ -1,6 +1,5 @@
 import { h, nextTick, provide, defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import { LiteTree } from '@lite-tree/vue'
 import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import './style.css'
 import './rainbow.css'
@@ -10,21 +9,7 @@ import './custom-block.css'
 import './vp-code-title.css'
 import './cursors.css'
 import './sidebarIcon.css'
-import HomeUnderline from './components/HomeUnderline.vue'
 import MyLayout from './components/MyLayout.vue'
-import ArchivesUI from './components/ArchivesUI.vue'
-import PostCard from './components/PostCard.vue'
-import TagCard from './components/TagCard.vue'
-import CalendarCard from './components/CalendarCard.vue'
-import SimpleBanner from './components/SimpleBanner.vue'
-import Sakura from './components/Sakura.vue'
-import FireworksBackground from './components/FireworksBackground.vue'
-import MbtiCard from './components/MbtiCard.vue'
-import ProfileCard from './components/ProfileCard.vue'
-import Folder from './components/Folder.vue'
-import PostListWithImage from './components/PostListWithImage.vue'
-import MusicPlayer from './components/MusicPlayer.vue'
-import StarTrailBackground from './components/StarTrailBackground.vue'
 import mediumZoom from 'medium-zoom'
 import { onMounted, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
@@ -36,6 +21,22 @@ const confetti = defineAsyncComponent(() => import('./components/confetti.vue'))
 const ContributeChart = defineAsyncComponent(() => import('./components/ContributeChart.vue'))
 const TextSwitch = defineAsyncComponent(() => import('./components/TextSwitch.vue'))
 const BounceCards = defineAsyncComponent(() => import('./components/BounceCards.vue'))
+// 单页使用的组件异步加载，避免全部打进每个页面必载的 app.js
+const HomeUnderline = defineAsyncComponent(() => import('./components/HomeUnderline.vue'))
+const ArchivesUI = defineAsyncComponent(() => import('./components/ArchivesUI.vue'))
+const PostCard = defineAsyncComponent(() => import('./components/PostCard.vue'))
+const TagCard = defineAsyncComponent(() => import('./components/TagCard.vue'))
+const CalendarCard = defineAsyncComponent(() => import('./components/CalendarCard.vue'))
+const SimpleBanner = defineAsyncComponent(() => import('./components/SimpleBanner.vue'))
+const Sakura = defineAsyncComponent(() => import('./components/Sakura.vue'))
+const FireworksBackground = defineAsyncComponent(() => import('./components/FireworksBackground.vue'))
+const MbtiCard = defineAsyncComponent(() => import('./components/MbtiCard.vue'))
+const ProfileCard = defineAsyncComponent(() => import('./components/ProfileCard.vue'))
+const Folder = defineAsyncComponent(() => import('./components/Folder.vue'))
+const PostListWithImage = defineAsyncComponent(() => import('./components/PostListWithImage.vue'))
+const MusicPlayer = defineAsyncComponent(() => import('./components/MusicPlayer.vue'))
+const StarTrailBackground = defineAsyncComponent(() => import('./components/StarTrailBackground.vue'))
+const LiteTree = defineAsyncComponent(() => import('./lite-tree.js'))
 
 // 导入密码保护页面配置
 import { protectedPages, createPasswordGate } from './password-protected-pages.js'
@@ -146,9 +147,16 @@ export default {
       false
     );
     
+    // 复用单例，路由切换前先 detach 旧页面图片，避免实例持有已卸载 DOM 造成内存泄漏
+    let zoomInstance = null
     const initZoom = () => {
       // mediumZoom('[data-zoomable]', { background: 'var(--vp-c-bg)' }) // 默认
-      mediumZoom('.main img', { background: 'var(--vp-c-bg)' }) // 为所有图片启用放大
+      if (!zoomInstance) {
+        zoomInstance = mediumZoom('.main img', { background: 'var(--vp-c-bg)' }) // 为所有图片启用放大
+      } else {
+        zoomInstance.detach()
+        zoomInstance.attach('.main img')
+      }
     }
     onMounted(() => {
       initZoom()

@@ -20,6 +20,16 @@ import { ref, computed } from 'vue';
 
 const stickyPosts = [
   {
+    title: '在静态网站添加ASK AI教程',
+    url: '/Tech_log/log/2026-12-31',
+    date: '2026-12-31',
+    author: 'SongG',
+    description: '介绍如何在无后端的静态网页添加个人AI，隐藏大模型API key教程',
+    coverImg: '/img/img_lqbz/askai.webp',
+    tags: ['AI'],
+    sticky: 5,
+  },
+  {
     title: 'Ansible使用案例',
     url: '/Tech_log/log/2026-5-7',
     date: '2026-05-07',

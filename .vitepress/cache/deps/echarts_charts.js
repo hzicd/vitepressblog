@@ -1,12 +1,4 @@
 import {
-  createSeriesData_default,
-  getLabelLineStatesModels,
-  limitSurfaceAngle,
-  limitTurnAngle,
-  prepareSeriesDataSchema,
-  setLabelLineStyle
-} from "./chunk-NY3CLBRC.js";
-import {
   LineDraw_default,
   LinePath_default,
   Line_default as Line_default2,
@@ -38,6 +30,14 @@ import {
   updateViewOnZoom,
   warnDeprecated
 } from "./chunk-QX5CCPCA.js";
+import {
+  createSeriesData_default,
+  getLabelLineStatesModels,
+  limitSurfaceAngle,
+  limitTurnAngle,
+  prepareSeriesDataSchema,
+  setLabelLineStyle
+} from "./chunk-NY3CLBRC.js";
 import {
   BezierCurve_default,
   Chart_default,

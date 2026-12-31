@@ -88,9 +88,9 @@ export default defineConfig({
 
     ]
   },
-  // build 模式：对每个生成的页面 HTML 注入 loader
-  transformHtml(code) {
-    return injectLoader(code)
+  // build 模式：只对首页注入 loader，其余页面省去 ~10KB 内联脚本与冷启动遮挡
+  transformHtml(code, id, { page }) {
+    if (page === 'index.md') return injectLoader(code)
   },
   vite: {
     build: {
@@ -99,8 +99,6 @@ export default defineConfig({
           manualChunks(id) {
             if (id.includes('node_modules/echarts')) return 'echarts'
             if (id.includes('node_modules/gsap')) return 'gsap'
-            if (id.includes('node_modules/three')) return 'three'
-            if (id.includes('node_modules/motion') || id.includes('node_modules/@vueuse/motion')) return 'motion'
           },
         },
       },
