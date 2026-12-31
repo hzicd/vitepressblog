@@ -190,8 +190,19 @@ const iconUrl = computed(() => {
     flex-direction: column;
     text-align: center;
     padding: 24px;
-    gap: 20px;
+    gap: 0;
   }
+
+  /* 让信息块的子元素直接参与卡片 flex 排序，把链接移到图标下方 */
+  .mbti-info {
+    display: contents;
+  }
+
+  .mbti-label { order: 1; }
+  .mbti-name  { order: 2; }
+  .mbti-type  { order: 3; }
+  .mbti-card  { order: 4; margin-bottom: 16px; }
+  .mbti-link  { order: 5; }
   
   .mbti-icon {
     width: 100px;
