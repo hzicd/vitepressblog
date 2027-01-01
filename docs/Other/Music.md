@@ -5,7 +5,7 @@ footer: false
 transparentNav: true
 ---
 
-<MusicPlayer server="netease" id="3779629" type="playlist" />
+<MusicPlayer server="netease" id="3778678" type="playlist" />
 
 <!-- 
 类型	歌单名	ID
